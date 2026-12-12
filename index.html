@@ -162,7 +162,7 @@ auth.onAuthStateChanged(async u => {
   unsubs.forEach(f => f()); unsubs = []; C.o = []; C.u = []; S = null;
   if (u) {
     let isAdmin = false;
-    try { isAdmin = (await db.doc('admins/' + u.uid).get()).exists; if (!isAdmin) alert('No admin doc for UID: ' + u.uid); } catch (e) { alert('Error: ' + e.code + ' | ' + u.uid); }
+    try { isAdmin = (await db.doc('admins/' + u.uid).get()).exists; } catch (e) {}
     if (isAdmin) {
       S = { role: 'admin', name: 'Admin', id: u.uid };
       unsubs.push(db.collection('orders').onSnapshot(s => { C.o = s.docs.map(d => d.data()); refresh(); }, dbErr));
