@@ -9,7 +9,7 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{--blue:#0a84ff;--indigo:#5e5ce6;--navy:#0b1b3a;--mut:#5b6b8c;--glass:rgba(255,255,255,.52);--stroke:rgba(255,255,255,.78);--bad:#ff453a;--warn:#ff9f0a}
-body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",sans-serif;color:var(--navy);min-height:100vh;background:linear-gradient(160deg,#dbe8ff 0%,#f3efff 45%,#dcf2ff 100%);background-attachment:fixed;padding-bottom:100px;overflow-x:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",sans-serif;color:var(--navy);min-height:100vh;background:linear-gradient(160deg,#dbe8ff 0%,#f3efff 45%,#dcf2ff 100%);background-attachment:fixed;overflow-x:hidden}
 button,input,select,textarea{font-family:inherit;font-size:15px;color:inherit}
 .blob{position:fixed;border-radius:50%;filter:blur(70px);opacity:.55;z-index:-1;animation:float 14s ease-in-out infinite}
 .b1{width:320px;height:320px;background:#4aa3ff;top:-60px;left:-80px}
@@ -18,6 +18,7 @@ button,input,select,textarea{font-family:inherit;font-size:15px;color:inherit}
 @keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,-40px) scale(1.12)}}
 .glass{background:var(--glass);backdrop-filter:blur(26px) saturate(190%);-webkit-backdrop-filter:blur(26px) saturate(190%);border:1px solid var(--stroke);box-shadow:0 10px 34px rgba(25,60,140,.13),inset 0 1px 0 rgba(255,255,255,.9);border-radius:24px}
 .wrap{max-width:1100px;margin:0 auto;padding:12px 16px}
+.wrap.adm{padding-bottom:120px}
 .top{position:sticky;top:10px;z-index:40;margin:10px 14px 0;max-width:1072px;display:flex;align-items:center;gap:10px;padding:8px 14px;border-radius:26px}
 @media(min-width:1100px){.top{margin:10px auto 0}}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;flex:1;min-width:0;cursor:pointer}
@@ -87,10 +88,10 @@ label{font-size:13px;font-weight:600;color:var(--mut);margin-left:4px}
 .bdots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.6);transition:.3s}
 .bdots i.on{background:#fff;width:18px;border-radius:4px}
 .dock{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);width:min(400px,calc(100% - 40px));display:flex;justify-content:space-around;align-items:flex-end;padding:7px 6px 6px;border-radius:28px;z-index:60;
-  background:rgba(255,255,255,.10);
-  backdrop-filter:blur(10px) saturate(170%);-webkit-backdrop-filter:blur(10px) saturate(170%);
-  border:1px solid rgba(255,255,255,.5);
-  box-shadow:0 8px 24px rgba(25,60,140,.12),inset 0 1px 0 rgba(255,255,255,.65)}
+  background:rgba(255,255,255,.55);
+  backdrop-filter:blur(14px) saturate(170%);-webkit-backdrop-filter:blur(14px) saturate(170%);
+  border:1px solid rgba(255,255,255,.7);
+  box-shadow:0 8px 24px rgba(25,60,140,.18),inset 0 1px 0 rgba(255,255,255,.75)}
 .dk{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:700;color:#24365e;cursor:pointer;background:none;border:0;text-shadow:0 1px 6px rgba(255,255,255,.7)}
 .dk .ic{position:relative;width:38px;height:38px;border-radius:13px;display:grid;place-items:center;transition:.35s cubic-bezier(.34,1.56,.64,1)}
 .dk svg{width:21px;height:21px}
@@ -98,7 +99,7 @@ label{font-size:13px;font-weight:600;color:var(--mut);margin-left:4px}
 .dk.on .ic{background:linear-gradient(145deg,#2f9bff,#5e5ce6);color:#fff;transform:translateY(-6px) scale(1.06);box-shadow:0 8px 18px rgba(10,132,255,.45)}
 .bd{position:absolute;top:-5px;right:-5px;background:var(--bad);color:#fff;font-style:normal;font-size:10px;min-width:17px;height:17px;border-radius:9px;display:grid;place-items:center;padding:0 4px;border:2px solid #fff}
 .sheet-bg{position:fixed;inset:0;background:rgba(10,25,60,.35);backdrop-filter:blur(6px);z-index:100;display:flex;align-items:flex-end;justify-content:center;animation:fade .25s}
-.sheet{width:min(620px,100%);max-height:90vh;overflow:auto;padding:18px 18px 26px;border-radius:30px 30px 0 0;background:rgba(255,255,255,.85);animation:up .35s cubic-bezier(.2,.9,.3,1)}
+.sheet{width:min(620px,100%);max-height:90vh;overflow:auto;padding:18px 18px 26px;border-radius:30px 30px 0 0;background:rgba(255,255,255,.92);animation:up .35s cubic-bezier(.2,.9,.3,1)}
 @media(min-width:700px){.sheet-bg{align-items:center}.sheet{border-radius:30px}}
 .grab{width:44px;height:5px;border-radius:5px;background:rgba(0,0,0,.18);margin:0 auto 14px}
 @keyframes up{from{transform:translateY(60px);opacity:0}}
@@ -129,19 +130,43 @@ label{font-size:13px;font-weight:600;color:var(--mut);margin-left:4px}
 .total.g{font-size:18px;font-weight:800;border-top:1px dashed rgba(0,0,0,.15);margin-top:6px;padding-top:12px}
 .hsc{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}.hsc::-webkit-scrollbar{display:none}.hsc .pc{flex:none;width:175px}
 .center{min-height:80vh;display:grid;place-items:center;padding:16px}
-/* footer */
-.foot{width:calc(100% - 32px);max-width:1068px;margin:16px auto 0;padding:22px 16px;text-align:center;line-height:2;background:rgba(255,255,255,.72)}
-.foot .soc{display:flex;justify-content:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
-.foot .soc a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:0 4px 12px rgba(25,60,140,.15);transition:.2s}
-.foot .soc a:active{transform:scale(.92)}
-.foot .soc svg{width:21px;height:21px}
-.foot .info{font-size:13.5px;margin-bottom:4px;color:var(--navy)}
-.foot .copy{font-size:15px;color:#4a5568}
-.foot .dev{font-size:14.5px;color:#6b7589}
-.foot .dev a{color:var(--navy);font-weight:800;text-decoration:none}
-/* floating call button */
-.fab{position:fixed;right:14px;bottom:104px;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:26px;line-height:1;background:linear-gradient(145deg,#e0b93f,#c9a22c);box-shadow:0 10px 22px rgba(160,120,10,.4);border:2px solid rgba(255,255,255,.6);z-index:55;text-decoration:none}
+.pgtxt{font-size:14.5px;line-height:1.8;color:#33456b;white-space:pre-wrap;word-break:break-word}
+
+/* ===== dark footer ===== */
+.foot{margin:28px 0 0;padding:26px 18px 120px;background:#080c18;color:#c9d1e3;border-radius:30px 30px 0 0;font-size:15px}
+.foot .in{max-width:1068px;margin:0 auto}
+.foot .fdesc{font-size:16px;line-height:1.7;color:#9aa5bd;white-space:pre-wrap}
+.foot .fgrid{display:grid;grid-template-columns:1fr 1.15fr;gap:8px 18px;align-items:start}
+@media(min-width:760px){.foot .fgrid{grid-template-columns:1fr 2fr}}
+.foot .fh{color:#ff2d55;font-weight:700;letter-spacing:1px;text-transform:uppercase;font-size:15px;border-left:3px solid #ff2d55;padding-left:9px;margin:26px 0 14px;line-height:1.2}
+.foot .fl{display:block;padding:7px 0;color:#d6dcec;cursor:pointer;font-size:15.5px;line-height:1.35;background:none;border:0;text-align:left}
+.foot .fl:active{color:#fff}
+.foot .flinks{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.foot .gi{display:flex;gap:12px;align-items:flex-start;padding:7px 0;color:#d6dcec;font-size:16px;line-height:1.4;text-decoration:none;word-break:break-word}
+.foot .gi svg{width:18px;height:18px;flex:none;margin-top:3px;color:#ff2d55}
+.foot .wab{display:inline-flex;align-items:center;gap:10px;background:#16a34a;color:#fff;font-weight:700;padding:13px 20px;border-radius:30px;text-decoration:none;margin-top:12px;font-size:16px}
+.foot .wab svg{width:20px;height:20px}
+.foot .soc{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.foot .soc a{padding:10px 18px;border-radius:30px;border:1px solid #2a3248;background:#0e1424;color:#fff;font-weight:600;font-size:14.5px;text-decoration:none}
+.foot hr{border:0;border-top:1px solid #1e2640;margin:24px 0 18px}
+.foot .pays{display:flex;flex-wrap:wrap;gap:10px}
+.foot .pay{display:flex;align-items:center;gap:9px;padding:8px 14px;border-radius:12px;color:#fff;font-weight:700;font-size:15px;border:1px solid}
+.foot .pay i{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:900;color:#fff}
+.foot .pay.bk{background:#2a0a1a;border-color:#6b1b3f}.foot .pay.bk i{background:#e2136e}
+.foot .pay.ng{background:#2a1a0a;border-color:#6b4a1b}.foot .pay.ng i{background:#f26522}
+.foot .pay.rk{background:#1f0a2a;border-color:#5a1b6b}.foot .pay.rk i{background:#8c3494}
+.foot .copy{font-size:14px;color:#7e8aa6;margin-top:20px;line-height:1.7}
+.foot .dev{font-size:13.5px;color:#6b7691;margin-top:4px}
+.foot .dev a{color:#c9d1e3;font-weight:800;text-decoration:none}
+
+/* floating buttons */
+.fab{position:fixed;right:14px;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;line-height:1;border:0;cursor:pointer;color:#fff;box-shadow:0 10px 22px rgba(0,0,0,.28);z-index:55;text-decoration:none}
 .fab:active{transform:scale(.93)}
+.fab svg{width:26px;height:26px}
+#fab{bottom:104px;background:linear-gradient(145deg,#2f6bff,#1d4ed8);font-size:26px}
+#fwa{bottom:170px;background:#22c55e}
+#fup{bottom:236px;background:#fff;color:#111;border:3px solid #ff2d55;display:none}
+#fup svg{width:24px;height:24px}
 </style>
 </head>
 <body>
@@ -152,8 +177,10 @@ label{font-size:13px;font-weight:600;color:var(--mut);margin-left:4px}
   <span id="topbtn"></span>
 </header>
 <main class="wrap" id="app"></main>
-<footer class="foot glass" id="foot"></footer>
+<footer class="foot" id="foot"></footer>
 <a class="fab" id="fab" style="display:none" aria-label="Call Support"></a>
+<a class="fab" id="fwa" style="display:none" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"></a>
+<button class="fab" id="fup" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})"></button>
 <nav class="dock" id="dock"></nav>
 <div id="sheet"></div>
 
@@ -172,7 +199,7 @@ firebase.initializeApp({
 });
 const auth = firebase.auth(), db = firebase.firestore();
 /* In-memory cache, filled by realtime listeners */
-const C = { p: [], o: [], u: [], cfg: {}, logo: null, b: [null, null, null, null] };
+const C = { p: [], o: [], u: [], cfg: {}, pages: {}, logo: null, b: [null, null, null, null] };
 let S = null, unsubs = [];
 const mail = id => { id = String(id || '').trim().toLowerCase(); return id.includes('@') ? id : id.replace(/\D/g, '') + '@tgb.app'; };
 const refresh = () => {
@@ -188,12 +215,13 @@ const lg = (st = '') => C.logo
   : `<div class="logo-fb" style="${st}">TG</div>`;
 
 db.collection('products').onSnapshot(s => { C.p = s.docs.map(d => ({ ...d.data(), id: d.id })); refresh(); }, dbErr);
-/* settings collection: main (texts), logo, banner1..banner4 */
+/* settings collection: main (texts), pages (footer pages), logo, banner1..banner4 */
 db.collection('settings').onSnapshot(s => {
-  C.cfg = {}; C.logo = null; C.b = [null, null, null, null];
+  C.cfg = {}; C.pages = {}; C.logo = null; C.b = [null, null, null, null];
   s.docs.forEach(d => {
     const x = d.data();
     if (d.id === 'main') C.cfg = x;
+    else if (d.id === 'pages') C.pages = x;
     else if (d.id === 'logo') C.logo = x.img || null;
     else { const m = d.id.match(/^banner(\d)$/); if (m && m[1] >= 1 && m[1] <= 4) C.b[m[1] - 1] = x; }
   });
@@ -224,7 +252,12 @@ const TG = (() => {
   const rd = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
   const wr = (k, v) => localStorage.setItem(k, JSON.stringify(v));
 
-  const defCfg = { store: 'Take Gadget Bangla', phone: '01700000000', delivery: 60, banner: 'New Offer! Up to 10% OFF on all gadgets', support: '01797003025', loc: '', fb: '', yt: '', ig: '', tt: '' };
+  const defCfg = {
+    store: 'Take Gadget Bangla', phone: '01700000000', delivery: 60, banner: 'New Offer! Up to 10% OFF on all gadgets',
+    support: '01797003025', loc: '', fb: '', yt: '', ig: '', tt: '',
+    about: 'Genuine products at honest prices, delivered all over Bangladesh. Cash on delivery available — pay when it reaches your door.',
+    email: '', wa: '', pb: true, pn: true, pr: false
+  };
   const seed = [
     { id: 'p1', name: 'Smartphone Pro Max 256GB', cat: 'Mobile', price: 52999, old: 57999, stock: 12, emoji: '📱', feat: true, desc: '6.7" AMOLED display, 50MP camera, fast charging.' },
     { id: 'p2', name: 'Gaming Laptop Core i7', cat: 'Computer', price: 89500, old: 95000, stock: 5, emoji: '💻', feat: true, desc: '16GB RAM, 512GB SSD, RTX graphics card.' },
@@ -257,10 +290,10 @@ const TG = (() => {
     search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>',
     out: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/></svg>',
     phone: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>',
-    fb: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/></svg>',
-    yt: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 8.2c-.2-1-.9-1.7-1.8-1.9C18.6 6 12 6 12 6s-6.6 0-8.2.3C2.9 6.5 2.2 7.2 2 8.2 1.7 9.8 1.7 12 1.7 12s0 2.2.3 3.8c.2 1 .9 1.7 1.8 1.9C5.4 18 12 18 12 18s6.6 0 8.2-.3c.9-.2 1.6-.9 1.8-1.9.3-1.6.3-3.8.3-3.8s0-2.2-.3-3.8zM10 15V9l5.2 3z"/></svg>',
-    ig: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>',
-    tt: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 3c.3 2.3 1.6 3.7 4 3.9v3.1c-1.4 0-2.7-.4-4-1.2v6.1c0 3.2-2.5 5.6-5.6 5.6S5 20.1 5 17s2.6-5.7 5.8-5.5v3.2c-1.3-.2-2.6.7-2.6 2.2 0 1.3 1 2.3 2.3 2.3 1.4 0 2.4-1 2.4-2.5V3z"/></svg>'
+    pin: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.500a2.5 2.5 0 0 1 0 5z"/></svg>',
+    mail: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.500L4 7.500V8l8 5 8-5v-.5z"/></svg>',
+    wa: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.700-5A8.500 8.500 0 1 1 8 19.300z"/><path d="M9 9.500c.5 2.500 2.500 4.500 5 5l1.200-1.200-2-1-.8.700c-.8-.4-1.500-1.100-1.900-1.900l.7-.8-1-2z" fill="currentColor" stroke="none"/></svg>',
+    up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5M5 12l7-7 7 7"/></svg>'
   };
   const vis = p => p.img ? `<img src="${p.img}" alt="">` : `<span class="emo">${esc(p.emoji || '📦')}</span>`;
   const dockHTML = (items, active, badges = {}) => items.map(([k, l, i]) => `<button class="dk ${k === active ? 'on' : ''}" data-nav="${k}"><span class="ic">${i}${badges[k] ? `<em class="bd">${badges[k]}</em>` : ''}</span>${l}</button>`).join('');
@@ -299,6 +332,8 @@ let tmpLogo = null, tmpB = {};
 let bi = 0, bTimer = null, bx = 0;
 const CAT_ICON = { 'Mobile': '📱', 'Computer': '💻', 'Accessories': '🔌', 'Audio': '🎧', 'Gadget': '⌚' };
 const ST = ['Pending', 'Confirmed', 'Shipped', 'Delivered', 'Cancelled'];
+/* footer pages (text is written in Admin > Settings) */
+const PG = [['about', 'About us'], ['contact', 'Contact Us'], ['return', 'Return Policy'], ['privacy', 'Privacy Policy'], ['delivery', 'Delivery Policy'], ['faq', 'FAQ'], ['terms', 'Terms & Conditions']];
 
 function parseHash() {
   const h = location.hash;
@@ -318,29 +353,58 @@ document.addEventListener('click', e => {
   const d = e.target.closest('[data-nav]'); if (!d) return;
   if (mode === 'admin') { av = d.dataset.nav; render(); window.scrollTo(0, 0); } else go(d.dataset.nav);
 });
+window.addEventListener('scroll', () => { const u = $('#fup'); if (u && mode !== 'admin') u.style.display = window.scrollY > 300 ? 'grid' : 'none'; }, { passive: true });
 function sheet(html) { $('#sheet').innerHTML = `<div class="sheet-bg" onclick="closeS()"><div class="sheet" onclick="event.stopPropagation()"><div class="grab"></div>${html}</div></div>`; }
 function closeS() { $('#sheet').innerHTML = ''; }
 function setBrand() { $('#brand').innerHTML = lg() + '<span>Take <b>Gadget</b> Bangla</span>'; }
-function render() { setBrand(); mode === 'admin' ? adminRender() : storeRender(); setFoot(); }
+function render() { setBrand(); $('#app').classList.toggle('adm', mode === 'admin'); mode === 'admin' ? adminRender() : storeRender(); setFoot(); }
 function back() { history.length > 1 ? history.back() : go('shop'); }
 
-/* ---- footer + floating call button ---- */
+/* ---- footer + floating buttons ---- */
 const fixUrl = u => { u = String(u || '').trim(); if (!u) return ''; return /^https?:\/\//i.test(u) ? u : 'https://' + u.replace(/^\/+/, ''); };
+const waNum = n => { n = String(n || '').replace(/\D/g, ''); if (!n) return ''; if (n.startsWith('880')) return n; if (n.startsWith('0')) return '88' + n; return '880' + n; };
+function fcat(i) { const l = [...new Set(TG.products().map(p => p.cat))]; if (l[i] == null) return; cat = l[i]; go('shop'); }
+function showPage(k) {
+  const t = (PG.find(x => x[0] === k) || [k, k])[1];
+  const body = String(C.pages[k] || '').trim();
+  sheet(`<h2 style="margin-top:0">${esc(t)}</h2><div class="pgtxt">${body ? esc(body) : 'Content coming soon.'}</div><br><button class="btn full" onclick="closeS()">Close</button>`);
+}
 function setFoot() {
-  const f = $('#foot'), fab = $('#fab');
-  if (mode === 'admin') { f.style.display = 'none'; fab.style.display = 'none'; return; }
+  const f = $('#foot'), fab = $('#fab'), fwa = $('#fwa'), fup = $('#fup');
+  if (mode === 'admin') { f.style.display = 'none'; fab.style.display = 'none'; fwa.style.display = 'none'; fup.style.display = 'none'; return; }
   f.style.display = '';
   const c = TG.cfg();
-  const soc = [['fb', 'Facebook', '#1877f2'], ['yt', 'YouTube', '#ff0000'], ['ig', 'Instagram', '#e1306c'], ['tt', 'TikTok', '#000000']]
-    .filter(([k]) => fixUrl(c[k]))
-    .map(([k, n, col]) => `<a href="${esc(fixUrl(c[k]))}" target="_blank" rel="noopener noreferrer" aria-label="${n}" style="color:${col}">${I[k]}</a>`).join('');
+  const cl = [...new Set(TG.products().map(p => p.cat))];
   const sp = String(c.support || '').trim();
-  f.innerHTML = (soc ? `<div class="soc">${soc}</div>` : '') +
-    (c.loc ? `<div class="info">📍 ${esc(c.loc)}</div>` : '') +
-    `<div class="copy">Copyright © 2026 ${esc(c.store)}। All Rights Reserved.</div>
-    <div class="dev">Developed by <a href="https://wa.me/8801797003025" target="_blank" rel="noopener noreferrer">Istiak Ahmed</a></div>`;
-  if (sp) { fab.href = 'tel:' + sp.replace(/\s/g, ''); fab.innerHTML = '📞'; fab.style.display = ''; }
-  else fab.style.display = 'none';
+  const wn = waNum(c.wa);
+  const soc = [['fb', 'Facebook'], ['yt', 'YouTube'], ['ig', 'Instagram'], ['tt', 'TikTok']]
+    .filter(([k]) => fixUrl(c[k]))
+    .map(([k, n]) => `<a href="${esc(fixUrl(c[k]))}" target="_blank" rel="noopener noreferrer">${n}</a>`).join('');
+  const pays = (c.pb ? '<div class="pay bk"><i>b</i>bKash</div>' : '') + (c.pn ? '<div class="pay ng"><i>N</i>Nagad</div>' : '') + (c.pr ? '<div class="pay rk"><i>R</i>Rocket</div>' : '');
+  f.innerHTML = `<div class="in">
+    ${String(c.about || '').trim() ? `<div class="fdesc">${esc(c.about)}</div>` : ''}
+    <div class="fgrid">
+      <div><div class="fh">Categories</div>${cl.map((x, i) => `<button class="fl" onclick="fcat(${i})">${esc(x)}</button>`).join('') || '<div class="mut">—</div>'}</div>
+      <div><div class="fh">Support</div><div class="flinks">
+        <button class="fl" onclick="go('profile')">Track Order</button>
+        ${PG.map(([k, n]) => `<button class="fl" onclick="showPage('${k}')">${esc(n)}</button>`).join('')}
+      </div></div>
+    </div>
+    ${(c.loc || sp || c.email) ? `<div class="fh">Get in touch</div>
+      ${c.loc ? `<div class="gi">${I.pin}<span>${esc(c.loc)}</span></div>` : ''}
+      ${sp ? `<a class="gi" href="tel:${esc(sp.replace(/\s/g, ''))}">${I.phone}<span>${esc(sp)}</span></a>` : ''}
+      ${c.email ? `<a class="gi" href="mailto:${esc(c.email)}">${I.mail}<span>${esc(c.email)}</span></a>` : ''}` : ''}
+    ${wn ? `<a class="wab" href="https://wa.me/${wn}" target="_blank" rel="noopener noreferrer">${I.wa}Chat on WhatsApp</a>` : ''}
+    ${soc ? `<div class="soc">${soc}</div>` : ''}
+    <hr>
+    ${pays ? `<div class="pays">${pays}</div>` : ''}
+    <div class="copy">Copyright © 2026 ${esc(c.store)}। All Rights Reserved.</div>
+    <div class="dev">Developed by <a href="https://wa.me/8801797003025" target="_blank" rel="noopener noreferrer">Istiak Ahmed</a></div>
+  </div>`;
+  fup.innerHTML = I.up;
+  fup.style.display = window.scrollY > 300 ? 'grid' : 'none';
+  if (sp) { fab.href = 'tel:' + sp.replace(/\s/g, ''); fab.innerHTML = I.phone; fab.style.display = 'grid'; } else fab.style.display = 'none';
+  if (wn) { fwa.href = 'https://wa.me/' + wn; fwa.innerHTML = I.wa; fwa.style.display = 'grid'; } else fwa.style.display = 'none';
 }
 
 /* ---- banner slider (swipe / drag left-right) ---- */
@@ -623,7 +687,18 @@ const AP = {
     <h2>⚙️ Store Settings</h2><div class="card glass"><label>Store Name</label><input id="s1" value="${esc(c.store)}"><label>Payment Number (bKash / Nagad)</label><input id="s2" value="${esc(c.phone)}"><label>Home Banner Text (shown only when no banner image)</label><input id="s3" value="${esc(c.banner)}"><label>Delivery Charge (৳)</label><input id="s4" type="number" value="${c.delivery}"></div>
     <h2>📞 Support & Location</h2><div class="card glass">
       <label>Support Number (shown in footer + floating call button)</label><input id="s5" type="tel" placeholder="01XXXXXXXXX" value="${esc(c.support)}">
-      <label>Store Location / Address</label><input id="s6" placeholder="e.g. Mirpur-10, Dhaka" value="${esc(c.loc)}"></div>
+      <label>Store Location / Address</label><input id="s6" placeholder="e.g. Mirpur-10, Dhaka" value="${esc(c.loc)}">
+      <label>Email Address</label><input id="s12" type="email" placeholder="shop@gmail.com" value="${esc(c.email)}">
+      <label>WhatsApp Number (footer button + floating button)</label><input id="s13" type="tel" placeholder="01XXXXXXXXX" value="${esc(c.wa)}"></div>
+    <h2>🦶 Footer</h2><div class="card glass">
+      <label>Footer Description (top of footer)</label><textarea id="s11" rows="3">${esc(c.about)}</textarea>
+      <label style="display:block;margin-top:8px">Payment badges shown in footer</label>
+      <label style="display:flex;gap:8px;align-items:center;margin:8px 0"><input type="checkbox" id="s14" style="width:20px;margin:0" ${c.pb ? 'checked' : ''}> bKash</label>
+      <label style="display:flex;gap:8px;align-items:center;margin:8px 0"><input type="checkbox" id="s15" style="width:20px;margin:0" ${c.pn ? 'checked' : ''}> Nagad</label>
+      <label style="display:flex;gap:8px;align-items:center;margin:8px 0"><input type="checkbox" id="s16" style="width:20px;margin:0" ${c.pr ? 'checked' : ''}> Rocket</label>
+      <div class="mut" style="margin-top:6px">Footer categories come automatically from your products.</div></div>
+    <h2>📄 Footer Pages</h2><div class="mut" style="margin:0 4px 8px">Write the text of each page. It opens when a customer taps the link in the footer. Leave empty to show "Content coming soon".</div>
+    <div class="card glass">${PG.map(([k, n]) => `<label>${esc(n)}</label><textarea id="pg_${k}" rows="5" placeholder="Write ${esc(n)} here...">${esc(C.pages[k] || '')}</textarea>`).join('')}</div>
     <h2>🌐 Social Pages</h2><div class="mut" style="margin:0 4px 8px">Paste the page link. Only the pages you fill in will show in the website footer.</div>
     <div class="card glass">
       <label>Facebook Page Link</label><input id="s7" type="url" placeholder="https://facebook.com/yourpage" value="${esc(c.fb)}">
@@ -694,12 +769,19 @@ async function saveBn(i) {
 async function delBn(i) {
   try { await db.doc('settings/banner' + (i + 1)).delete(); delete tmpB[i]; TG.toast('Banner ' + (i + 1) + ' removed'); } catch (e) { dbErr(e); }
 }
+/* ---- store settings + footer + pages ---- */
 function saveSet() {
-  db.doc('settings/main').set({
+  const main = {
     store: $('#s1').value, phone: $('#s2').value, banner: $('#s3').value, delivery: +$('#s4').value || 0,
     support: $('#s5').value.trim(), loc: $('#s6').value.trim(),
-    fb: $('#s7').value.trim(), yt: $('#s8').value.trim(), ig: $('#s9').value.trim(), tt: $('#s10').value.trim()
-  }).then(() => TG.toast('✅ Saved')).catch(dbErr);
+    fb: $('#s7').value.trim(), yt: $('#s8').value.trim(), ig: $('#s9').value.trim(), tt: $('#s10').value.trim(),
+    about: $('#s11').value.trim(), email: $('#s12').value.trim(), wa: $('#s13').value.trim(),
+    pb: $('#s14').checked, pn: $('#s15').checked, pr: $('#s16').checked
+  };
+  const pages = {};
+  PG.forEach(([k]) => { pages[k] = $('#pg_' + k).value.trim(); });
+  Promise.all([db.doc('settings/main').set(main), db.doc('settings/pages').set(pages)])
+    .then(() => TG.toast('✅ Saved')).catch(dbErr);
 }
 
 parseHash();
