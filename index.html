@@ -21,7 +21,9 @@ button,input,select,textarea{font-family:inherit;font-size:15px;color:inherit}
 .top{position:sticky;top:10px;z-index:40;margin:10px 14px 0;max-width:1072px;display:flex;align-items:center;gap:10px;padding:8px 14px;border-radius:26px}
 @media(min-width:1100px){.top{margin:10px auto 0}}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;flex:1;min-width:0;cursor:pointer}
-.logo-fb{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-weight:900;color:#fff;background:linear-gradient(145deg,#0b1b3a,#0a84ff);flex:none}
+.logo-fb{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-weight:900;color:#fff;background:linear-gradient(145deg,#0b1b3a,#0a84ff);flex:none;overflow:hidden}
+.logo-img{background:none}
+.logo-img img{width:100%;height:100%;object-fit:contain}
 .brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:16px}
 .brand b{color:var(--blue)}
 h2{font-size:20px;margin:18px 4px 10px;font-weight:800}
@@ -72,6 +74,15 @@ label{font-size:13px;font-weight:600;color:var(--mut);margin-left:4px}
 .hero p{opacity:.92;margin-bottom:14px;font-size:14px}
 .hero .big{position:absolute;right:-6px;bottom:-14px;font-size:110px;opacity:.28;transform:rotate(-10deg)}
 .hero .btn{background:#fff;color:var(--blue);box-shadow:none}
+/* banner slider */
+.bn{position:relative;margin-top:14px;border-radius:28px;overflow:hidden;aspect-ratio:16/8;box-shadow:0 16px 40px rgba(10,132,255,.25);background:rgba(255,255,255,.5)}
+.bt{display:flex;height:100%;transition:transform .5s ease}
+.bs{flex:none;width:100%;height:100%;position:relative;cursor:pointer}
+.bs img{width:100%;height:100%;object-fit:cover;display:block}
+.bc{position:absolute;left:0;right:0;bottom:0;padding:30px 16px 26px;color:#fff;font-weight:800;font-size:17px;line-height:1.3;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+.bdots{position:absolute;bottom:9px;left:0;right:0;display:flex;justify-content:center;gap:6px}
+.bdots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.6);transition:.3s}
+.bdots i.on{background:#fff;width:18px;border-radius:4px}
 .dock{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);width:min(400px,calc(100% - 40px));display:flex;justify-content:space-around;align-items:flex-end;padding:7px 6px 6px;border-radius:28px;z-index:60;
   background:rgba(255,255,255,.10);
   backdrop-filter:blur(10px) saturate(170%);-webkit-backdrop-filter:blur(10px) saturate(170%);
@@ -121,7 +132,7 @@ label{font-size:13px;font-weight:600;color:var(--mut);margin-left:4px}
 <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
 
 <header class="top glass">
-  <div class="brand" onclick="mode==='store'&&go('home')"><div class="logo-fb">TG</div><span>Take <b>Gadget</b> Bangla</span></div>
+  <div class="brand" id="brand" onclick="mode==='store'&&go('home')"></div>
   <span id="topbtn"></span>
 </header>
 <main class="wrap" id="app"></main>
@@ -143,11 +154,9 @@ firebase.initializeApp({
 });
 const auth = firebase.auth(), db = firebase.firestore();
 /* In-memory cache, filled by realtime listeners */
-const C = { p: [], o: [], u: [], cfg: {} };
+const C = { p: [], o: [], u: [], cfg: {}, logo: null, b: [null, null, null, null] };
 let S = null, unsubs = [];
-/* phone number -> fake email for Firebase Auth */
 const mail = id => { id = String(id || '').trim().toLowerCase(); return id.includes('@') ? id : id.replace(/\D/g, '') + '@tgb.app'; };
-/* re-render without wiping what the user is typing */
 const refresh = () => {
   const a = document.activeElement;
   if (a && a.closest && a.closest('#app') && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) return;
@@ -155,8 +164,23 @@ const refresh = () => {
 };
 const dbErr = e => { console.error(e); TG.toast('Database error: ' + (e.code || e.message)); };
 
+/* logo helper: shows uploaded logo, or the default TG badge */
+const lg = (st = '') => C.logo
+  ? `<div class="logo-fb logo-img" style="${st}"><img src="${C.logo}" alt=""></div>`
+  : `<div class="logo-fb" style="${st}">TG</div>`;
+
 db.collection('products').onSnapshot(s => { C.p = s.docs.map(d => ({ ...d.data(), id: d.id })); refresh(); }, dbErr);
-db.doc('settings/main').onSnapshot(d => { C.cfg = d.data() || {}; refresh(); }, dbErr);
+/* settings collection: main (texts), logo, banner1..banner4 */
+db.collection('settings').onSnapshot(s => {
+  C.cfg = {}; C.logo = null; C.b = [null, null, null, null];
+  s.docs.forEach(d => {
+    const x = d.data();
+    if (d.id === 'main') C.cfg = x;
+    else if (d.id === 'logo') C.logo = x.img || null;
+    else { const m = d.id.match(/^banner(\d)$/); if (m && m[1] >= 1 && m[1] <= 4) C.b[m[1] - 1] = x; }
+  });
+  refresh();
+}, dbErr);
 
 auth.onAuthStateChanged(async u => {
   unsubs.forEach(f => f()); unsubs = []; C.o = []; C.u = []; S = null;
@@ -178,7 +202,7 @@ auth.onAuthStateChanged(async u => {
 
 /* ================= DATA LAYER ================= */
 const TG = (() => {
-  const KC = 'tgb2_cart';   /* cart stays in the browser */
+  const KC = 'tgb2_cart';
   const rd = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
   const wr = (k, v) => localStorage.setItem(k, JSON.stringify(v));
 
@@ -224,9 +248,10 @@ const TG = (() => {
     if (!t) { t = document.createElement('div'); t.id = 'toast'; t.className = 'toast'; document.body.appendChild(t); }
     t.textContent = msg; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2600);
   };
-  const fileToImg = (file, max = 700) => new Promise((res, rej) => {
+  /* type: 'image/jpeg' for photos, 'image/png' for logo (keeps transparency) */
+  const fileToImg = (file, max = 700, type = 'image/jpeg') => new Promise((res, rej) => {
     const r = new FileReader();
-    r.onload = () => { const im = new Image(); im.onload = () => { const s = Math.min(1, max / Math.max(im.width, im.height)); const c = document.createElement('canvas'); c.width = im.width * s; c.height = im.height * s; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); res(c.toDataURL('image/jpeg', .8)); }; im.onerror = rej; im.src = r.result; };
+    r.onload = () => { const im = new Image(); im.onload = () => { const s = Math.min(1, max / Math.max(im.width, im.height)); const c = document.createElement('canvas'); c.width = im.width * s; c.height = im.height * s; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); res(c.toDataURL(type, .8)); }; im.onerror = rej; im.src = r.result; };
     r.onerror = rej; r.readAsDataURL(file);
   });
 
@@ -247,10 +272,11 @@ const { esc, money, I } = TG;
 const $ = s => document.querySelector(s);
 let mode = 'store', view = 'home', pid = null, pq = 1;
 let cat = 'All', q = '', authTab = 'login', av = 'dash', tmpImg = null;
+let tmpLogo = null, tmpB = {};
+let bi = 0, bTimer = null, bx = 0;
 const CAT_ICON = { 'Mobile': '📱', 'Computer': '💻', 'Accessories': '🔌', 'Audio': '🎧', 'Gadget': '⌚' };
 const ST = ['Pending', 'Confirmed', 'Shipped', 'Delivered', 'Cancelled'];
 
-/* Routes:  #/home  #/shop  #/cart  #/profile  #/product/<id>   |   #admin  */
 function parseHash() {
   const h = location.hash;
   if (h === '#admin') { mode = 'admin'; return; }
@@ -271,8 +297,31 @@ document.addEventListener('click', e => {
 });
 function sheet(html) { $('#sheet').innerHTML = `<div class="sheet-bg" onclick="closeS()"><div class="sheet" onclick="event.stopPropagation()"><div class="grab"></div>${html}</div></div>`; }
 function closeS() { $('#sheet').innerHTML = ''; }
-function render() { mode === 'admin' ? adminRender() : storeRender(); }
+function setBrand() { $('#brand').innerHTML = lg() + '<span>Take <b>Gadget</b> Bangla</span>'; }
+function render() { setBrand(); mode === 'admin' ? adminRender() : storeRender(); }
 function back() { history.length > 1 ? history.back() : go('shop'); }
+
+/* ---- banner slider ---- */
+const bannerList = () => C.b.filter(b => b && b.img);
+function bnShow() {
+  const t = $('#bt'); if (!t) return;
+  t.style.transform = `translateX(-${bi * 100}%)`;
+  document.querySelectorAll('#bdots i').forEach((d, i) => d.classList.toggle('on', i === bi));
+}
+function bnNext(d = 1) { const n = bannerList().length; if (n < 2) return; bi = (bi + d + n) % n; bnShow(); }
+function bnSwipe(e) { const dx = e.changedTouches[0].clientX - bx; if (Math.abs(dx) > 40) { bnNext(dx < 0 ? 1 : -1); startBn(); } }
+function startBn() { clearInterval(bTimer); bTimer = setInterval(() => { if ($('#bt')) bnNext(1); }, 4000); }
+function bannerHTML() {
+  const bs = bannerList();
+  if (!bs.length) {
+    const c = TG.cfg();
+    return `<div class="hero"><h1>${esc(c.banner)}</h1><p>Mobile • Computer • Accessories</p><button class="btn" onclick="go('shop')">Shop Now →</button><span class="big">📱</span></div>`;
+  }
+  if (bi >= bs.length) bi = 0;
+  return `<div class="bn" ontouchstart="bx=event.touches[0].clientX" ontouchend="bnSwipe(event)">
+    <div class="bt" id="bt" style="transform:translateX(-${bi * 100}%)">${bs.map(b => `<div class="bs" onclick="go('shop')"><img src="${b.img}" alt="">${b.title ? `<div class="bc">${esc(b.title)}</div>` : ''}</div>`).join('')}</div>
+    ${bs.length > 1 ? `<div class="bdots" id="bdots">${bs.map((_, i) => `<i class="${i === bi ? 'on' : ''}"></i>`).join('')}</div>` : ''}</div>`;
+}
 
 /* ================= STORE ================= */
 const cartCount = () => TG.cart().reduce((a, b) => a + b.q, 0);
@@ -284,6 +333,8 @@ function storeRender() {
   $('#topbtn').innerHTML = `<button class="icon-btn" onclick="go('shop');setTimeout(()=>{var i=document.getElementById('q');i&&i.focus()},50)">${I.search}</button>`;
   $('#dock').innerHTML = TG.dockHTML([['home', 'Home', I.home], ['shop', 'Shop', I.shop], ['cart', 'Cart', I.cart], ['profile', 'Profile', I.user]], view === 'product' ? 'shop' : view, { cart: cartCount() });
   $('#app').innerHTML = V[view]();
+  clearInterval(bTimer);
+  if (view === 'home' && bannerList().length > 1) startBn();
 }
 
 const card = p => {
@@ -300,8 +351,8 @@ const card = p => {
 
 const V = {
   home() {
-    const ps = TG.products(), c = TG.cfg(), feat = ps.filter(p => p.feat);
-    return `<div class="hero"><h1>${esc(c.banner)}</h1><p>Mobile • Computer • Accessories</p><button class="btn" onclick="go('shop')">Shop Now →</button><span class="big">📱</span></div>
+    const ps = TG.products(), feat = ps.filter(p => p.feat);
+    return `${bannerHTML()}
     <h2>Categories</h2>
     <div class="chips">${cats().filter(x => x !== 'All').map(x => `<div class="chip" onclick="cat='${x}';go('shop')">${CAT_ICON[x] || '📦'} ${esc(x)}</div>`).join('')}</div>
     ${feat.length ? `<h2>🔥 Featured Products</h2><div class="hsc">${feat.map(card).join('')}</div>` : ''}
@@ -347,7 +398,7 @@ const V = {
   },
   profile() {
     const s = TG.session();
-    if (!s) return `<div class="card glass" style="margin-top:16px;padding:20px"><div style="text-align:center;margin-bottom:12px"><div class="logo-fb" style="width:70px;height:70px;font-size:26px;margin:0 auto">TG</div><h2 style="margin:8px 0 2px">Welcome 👋</h2><div class="mut">Login or create an account</div></div>
+    if (!s) return `<div class="card glass" style="margin-top:16px;padding:20px"><div style="text-align:center;margin-bottom:12px">${lg('width:70px;height:70px;font-size:26px;margin:0 auto')}<h2 style="margin:8px 0 2px">Welcome 👋</h2><div class="mut">Login or create an account</div></div>
       <div class="tabs"><button class="${authTab === 'login' ? 'on' : ''}" onclick="authTab='login';render()">Login</button><button class="${authTab === 'reg' ? 'on' : ''}" onclick="authTab='reg';render()">Sign Up</button></div>
       ${authTab === 'login' ? `<label>Mobile Number</label><input id="lid" autocomplete="username" placeholder="01XXXXXXXXX"><label>Password</label><input id="lps" type="password" autocomplete="current-password" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"><br><button class="btn full" onclick="doLogin()">Login</button>`
       : `<label>Full Name</label><input id="rn"><label>Mobile Number</label><input id="rp" type="tel" placeholder="01XXXXXXXXX"><label>Email (optional)</label><input id="re" type="email"><label>Password (min 6 characters)</label><input id="rs" type="password"><br><button class="btn full" onclick="doReg()">Create Account</button>`}</div>`;
@@ -439,12 +490,13 @@ const NAV = [['dash', 'Dashboard', I.dash], ['prod', 'Products', I.box], ['ord',
 const thumb = p => `<div class="th">${TG.vis(p)}</div>`;
 
 function adminRender() {
+  clearInterval(bTimer);
   const s = TG.session();
   $('#topbtn').innerHTML = `<button class="btn ghost" style="padding:9px 14px;font-size:13px" onclick="location.hash='#/home'">View Store</button>`;
   if (!s || s.role !== 'admin') {
     $('#dock').style.display = 'none';
     $('#app').innerHTML = `<div class="center"><div class="card glass" style="width:min(400px,100%);padding:26px">
-    <div style="text-align:center"><div class="logo-fb" style="width:70px;height:70px;font-size:26px;margin:0 auto">TG</div><h2 style="margin:10px 0 2px">Admin Login</h2><div class="mut">Take Gadget Bangla</div></div><br>
+    <div style="text-align:center">${lg('width:70px;height:70px;font-size:26px;margin:0 auto')}<h2 style="margin:10px 0 2px">Admin Login</h2><div class="mut">Take Gadget Bangla</div></div><br>
     <label>Admin Email</label><input id="aid" type="email" autocomplete="username"><label>Password</label><input id="aps" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')adminLogin()"><br>
     <button class="btn full" onclick="adminLogin()">Login</button></div></div>`;
     return;
@@ -460,6 +512,15 @@ async function adminLogin() {
   try { await auth.signInWithEmailAndPassword(mail(id), ps); }
   catch (e) { TG.toast('❌ Wrong details'); }
 }
+const bannerSlot = i => {
+  const b = C.b[i] || {};
+  const src = tmpB[i] !== undefined ? tmpB[i] : (b.img || '');
+  return `<div class="card glass"><b>Banner ${i + 1}</b>
+    <div id="bp${i}" style="margin:8px 0">${src ? `<img src="${src}" style="width:100%;border-radius:14px">` : '<div class="mut">No image</div>'}</div>
+    <input type="file" accept="image/*" onchange="pickBn(${i},this.files[0])">
+    <input id="btx${i}" placeholder="Banner text (optional)" value="${esc(b.title || '')}">
+    <div class="two" style="margin-top:8px"><button class="btn" onclick="saveBn(${i})">Save</button><button class="btn ghost" onclick="delBn(${i})">Remove</button></div></div>`;
+};
 const AP = {
   dash() {
     const os = TG.orders(), ps = TG.products(), us = TG.users();
@@ -499,7 +560,15 @@ const AP = {
   },
   set() {
     const c = TG.cfg();
-    return `<h2>⚙️ Store Settings</h2><div class="card glass"><label>Store Name</label><input id="s1" value="${esc(c.store)}"><label>Payment / Contact Number (bKash / Nagad)</label><input id="s2" value="${esc(c.phone)}"><label>Home Banner Text</label><input id="s3" value="${esc(c.banner)}"><label>Delivery Charge (৳)</label><input id="s4" type="number" value="${c.delivery}"></div>
+    const lsrc = tmpLogo || C.logo;
+    return `<h2>🖼️ Logo</h2><div class="card glass">
+      <div id="lpv" style="margin-bottom:8px">${lsrc ? `<img src="${lsrc}" style="width:90px;height:90px;object-fit:contain;border-radius:18px;background:#fff">` : '<div class="mut">No logo uploaded (showing default TG)</div>'}</div>
+      <input type="file" accept="image/*" onchange="pickLogo(this.files[0])">
+      <div class="two" style="margin-top:8px"><button class="btn" onclick="saveLogo()">Save Logo</button><button class="btn ghost" onclick="delLogo()">Remove</button></div></div>
+    <h2>🎞️ Home Banners (up to 4)</h2>
+    <div class="mut" style="margin:0 4px 8px">Banners slide automatically on the home page. Best size: wide image (16:8).</div>
+    ${[0, 1, 2, 3].map(bannerSlot).join('')}
+    <h2>⚙️ Store Settings</h2><div class="card glass"><label>Store Name</label><input id="s1" value="${esc(c.store)}"><label>Payment / Contact Number (bKash / Nagad)</label><input id="s2" value="${esc(c.phone)}"><label>Home Banner Text (shown only when no banner image)</label><input id="s3" value="${esc(c.banner)}"><label>Delivery Charge (৳)</label><input id="s4" type="number" value="${c.delivery}"></div>
     <button class="btn full" onclick="saveSet()">Save Changes</button><br><br>
     <button class="btn red full" onclick="TG.logout();location.hash='#/home'">Logout</button>`;
   }
@@ -533,6 +602,37 @@ async function saveP(id) {
   catch (e) { console.error(e); return TG.toast('Save failed (image too large?)'); }
   closeS(); TG.toast('✅ Saved');
 }
+/* ---- logo ---- */
+async function pickLogo(f) {
+  if (!f) return;
+  tmpLogo = await TG.fileToImg(f, 256, 'image/png');
+  $('#lpv').innerHTML = `<img src="${tmpLogo}" style="width:90px;height:90px;object-fit:contain;border-radius:18px;background:#fff">`;
+}
+async function saveLogo() {
+  if (!tmpLogo) return TG.toast('Choose a logo image first');
+  try { await db.doc('settings/logo').set({ img: tmpLogo }); tmpLogo = null; TG.toast('✅ Logo saved'); }
+  catch (e) { console.error(e); TG.toast('Save failed (image too large?)'); }
+}
+async function delLogo() {
+  try { await db.doc('settings/logo').delete(); tmpLogo = null; TG.toast('Logo removed'); } catch (e) { dbErr(e); }
+}
+/* ---- banners ---- */
+async function pickBn(i, f) {
+  if (!f) return;
+  tmpB[i] = await TG.fileToImg(f, 1000);
+  $('#bp' + i).innerHTML = `<img src="${tmpB[i]}" style="width:100%;border-radius:14px">`;
+}
+async function saveBn(i) {
+  const img = tmpB[i] !== undefined ? tmpB[i] : (C.b[i] || {}).img;
+  if (!img) return TG.toast('Choose a banner image first');
+  try {
+    await db.doc('settings/banner' + (i + 1)).set({ img, title: $('#btx' + i).value.trim() });
+    delete tmpB[i]; TG.toast('✅ Banner ' + (i + 1) + ' saved');
+  } catch (e) { console.error(e); TG.toast('Save failed (image too large?)'); }
+}
+async function delBn(i) {
+  try { await db.doc('settings/banner' + (i + 1)).delete(); delete tmpB[i]; TG.toast('Banner ' + (i + 1) + ' removed'); } catch (e) { dbErr(e); }
+}
 function saveSet() {
   db.doc('settings/main').set({ store: $('#s1').value, phone: $('#s2').value, banner: $('#s3').value, delivery: +$('#s4').value || 0 })
     .then(() => TG.toast('✅ Saved')).catch(dbErr);
@@ -542,4 +642,4 @@ parseHash();
 render();
 </script>
 </body>
-  </html>
+</html>
