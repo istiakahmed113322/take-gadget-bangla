@@ -3,59 +3,59 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#dbe8ff">
+<meta name="theme-color" content="#ffffff">
 <title>Take Gadget Bangla</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-:root{--blue:#0a84ff;--indigo:#5e5ce6;--navy:#0b1b3a;--mut:#5b6b8c;--glass:rgba(255,255,255,.52);--stroke:rgba(255,255,255,.78);--bad:#ff453a;--warn:#ff9f0a}
-body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",sans-serif;color:var(--navy);min-height:100vh;background:linear-gradient(160deg,#dbe8ff 0%,#f3efff 45%,#dcf2ff 100%);background-attachment:fixed;overflow-x:hidden}
+:root{--blue:#0a84ff;--indigo:#5e5ce6;--navy:#0f1b36;--mut:#6a7893;--line:#e8ecf4;--bg:#f4f6fb;--bad:#ff453a;--warn:#ff9f0a}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",sans-serif;color:var(--navy);min-height:100vh;background:var(--bg);overflow-x:hidden}
 button,input,select,textarea{font-family:inherit;font-size:15px;color:inherit}
-.blob{position:fixed;border-radius:50%;filter:blur(70px);opacity:.55;z-index:-1;animation:float 14s ease-in-out infinite}
-.b1{width:320px;height:320px;background:#4aa3ff;top:-60px;left:-80px}
-.b2{width:300px;height:300px;background:#b28bff;top:35%;right:-90px;animation-delay:-5s}
-.b3{width:280px;height:280px;background:#5ee0ff;bottom:5%;left:10%;animation-delay:-9s}
-@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,-40px) scale(1.12)}}
-.glass{background:var(--glass);backdrop-filter:blur(26px) saturate(190%);-webkit-backdrop-filter:blur(26px) saturate(190%);border:1px solid var(--stroke);box-shadow:0 10px 34px rgba(25,60,140,.13),inset 0 1px 0 rgba(255,255,255,.9);border-radius:24px}
+/* cards (solid, soft shadow - no heavy glass) */
+.glass{background:#fff;border:1px solid var(--line);box-shadow:0 2px 12px rgba(20,40,90,.06);border-radius:20px}
 .wrap{max-width:1100px;margin:0 auto;padding:12px 16px}
 .wrap.adm{padding-bottom:120px}
-.top{position:sticky;top:10px;z-index:40;margin:10px 14px 0;max-width:1072px;display:flex;align-items:center;gap:10px;padding:8px 14px;border-radius:26px}
+.top{position:sticky;top:10px;z-index:40;margin:10px 14px 0;max-width:1072px;display:flex;align-items:center;gap:10px;padding:8px 14px;border-radius:22px;box-shadow:0 4px 18px rgba(20,40,90,.08)}
 @media(min-width:1100px){.top{margin:10px auto 0}}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;flex:1;min-width:0;cursor:pointer}
-.logo-fb{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-weight:900;color:#fff;background:linear-gradient(145deg,#0b1b3a,#0a84ff);flex:none;overflow:hidden}
+.logo-fb{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-weight:900;color:#fff;background:linear-gradient(145deg,#0f1b36,#0a84ff);flex:none;overflow:hidden}
 .logo-img{background:none}
 .logo-img img{width:100%;height:100%;object-fit:contain}
 .brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:16px}
 .brand b{color:var(--blue)}
-h2{font-size:20px;margin:18px 4px 10px;font-weight:800}
-h4{font-size:14px;font-weight:700;margin:8px 0 4px;line-height:1.35;min-height:38px}
-.btn{border:0;cursor:pointer;font-weight:700;padding:13px 20px;border-radius:16px;color:#fff;background:linear-gradient(145deg,#2f9bff,#5e5ce6);box-shadow:0 8px 20px rgba(10,132,255,.35);transition:.2s}
+h2{font-size:19px;margin:20px 4px 10px;font-weight:800;letter-spacing:-.2px}
+h4{font-size:14px;font-weight:600;margin:10px 0 4px;line-height:1.35;min-height:38px}
+.btn{border:0;cursor:pointer;font-weight:700;padding:13px 20px;border-radius:14px;color:#fff;background:linear-gradient(145deg,#2f9bff,#5e5ce6);box-shadow:0 4px 12px rgba(10,132,255,.25);transition:.2s}
 .btn:active{transform:scale(.96)}
 .btn:disabled{opacity:.5;cursor:not-allowed}
-.btn.sm{padding:9px 12px;font-size:13px;border-radius:13px;width:100%}
-.btn.ghost{background:rgba(255,255,255,.65);color:var(--navy);box-shadow:none;border:1px solid var(--stroke)}
-.btn.red{background:linear-gradient(145deg,#ff6a5f,#ff453a);box-shadow:0 8px 20px rgba(255,69,58,.3)}
+.btn.sm{padding:9px 12px;font-size:13px;border-radius:12px;width:100%}
+.btn.ghost{background:#fff;color:var(--navy);box-shadow:none;border:1px solid var(--line)}
+.btn.red{background:linear-gradient(145deg,#ff6a5f,#ff453a);box-shadow:0 4px 12px rgba(255,69,58,.25)}
 .btn.full{width:100%}
 .acts{display:flex;gap:6px;align-items:stretch}
 .acts .btn.sm{width:auto;padding:10px 6px;font-size:12.5px;white-space:nowrap}
 .acts .btn.sm:first-child{flex:1;min-width:0}
 .acts .cartb{flex:none;width:44px;padding:0;display:grid;place-items:center}
 .acts .cartb svg{width:21px;height:21px}
-.icon-btn{width:42px;height:42px;border-radius:14px;border:1px solid var(--stroke);background:rgba(255,255,255,.7);display:grid;place-items:center;cursor:pointer;flex:none}
+.icon-btn{width:42px;height:42px;border-radius:13px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;flex:none}
 .icon-btn svg{width:20px;height:20px}
-input,select,textarea{width:100%;padding:13px 15px;border-radius:15px;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.7);outline:none;margin:5px 0;transition:.2s}
-input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(10,132,255,.3);background:#fff}
+input,select,textarea{width:100%;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:#f4f6fb;outline:none;margin:5px 0;transition:.2s}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(10,132,255,.2);background:#fff;border-color:#9cc8ff}
 label{font-size:13px;font-weight:600;color:var(--mut);margin-left:4px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:none;padding:9px 16px;border-radius:30px;background:rgba(255,255,255,.6);border:1px solid var(--stroke);font-weight:600;font-size:14px;cursor:pointer}
+.chip{flex:none;padding:9px 16px;border-radius:30px;background:#fff;border:1px solid var(--line);font-weight:600;font-size:14px;cursor:pointer}
 .chip.on{background:linear-gradient(145deg,#2f9bff,#5e5ce6);color:#fff;border-color:transparent}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
-.pc{padding:10px;cursor:pointer;transition:.25s;min-width:0}
-.pc:hover{transform:translateY(-4px)}
-.pv{position:relative;aspect-ratio:1;border-radius:18px;overflow:hidden;display:grid;place-items:center;background:linear-gradient(145deg,rgba(255,255,255,.9),rgba(190,215,255,.7))}
-.pv img{width:100%;height:100%;object-fit:cover}
-.emo{font-size:64px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.18))}
+.pc{padding:10px;cursor:pointer;transition:.2s;min-width:0}
+.pc:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(20,40,90,.1)}
+.pv{position:relative;aspect-ratio:1;border-radius:15px;overflow:hidden;display:grid;place-items:center;background:#f1f4fb}
+.pv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#f1f4fb}
+.emo{font-size:64px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.15))}
 .off,.sold{position:absolute;top:8px;left:8px;font-size:11px;padding:4px 8px;border-radius:10px;color:#fff;background:var(--bad)}
 .sold{left:auto;right:8px;background:#333}
 .pr{display:flex;gap:8px;align-items:baseline;margin-bottom:8px;flex-wrap:wrap}
@@ -63,15 +63,21 @@ label{font-size:13px;font-weight:600;color:var(--mut);margin-left:4px}
 .pr s{color:var(--mut);font-size:12px}
 .pd{display:grid;gap:14px;margin-top:12px}
 @media(min-width:760px){.pd{grid-template-columns:1fr 1fr;align-items:start}}
-.pv.big{border-radius:28px;width:100%;max-width:520px;margin:0 auto;border:1px solid var(--stroke);box-shadow:0 10px 34px rgba(25,60,140,.13)}
+.pv.big{border-radius:24px;width:100%;max-width:520px;margin:0 auto;border:1px solid var(--line)}
 .pv.big .emo{font-size:140px}
 .pname{font-size:23px;font-weight:800;line-height:1.3;margin:10px 0 6px}
 .pprice{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:6px 0 12px}
 .pprice strong{font-size:30px;color:var(--blue);font-weight:800}
 .pprice s{color:var(--mut);font-size:16px}
 .pprice .save{background:#dcf8e4;color:#1a9a3f;font-size:12px;font-weight:700;padding:4px 10px;border-radius:20px}
-/* banner slider (swipe left / right) */
-.bn{position:relative;margin-top:14px;border-radius:28px;overflow:hidden;aspect-ratio:16/8;min-height:170px;box-shadow:0 16px 40px rgba(10,132,255,.25);background:rgba(255,255,255,.5);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+/* skeleton loading */
+.sk{background:linear-gradient(90deg,#e9edf6 25%,#f5f7fc 50%,#e9edf6 75%);background-size:200% 100%;animation:shim 1.2s linear infinite}
+@keyframes shim{to{background-position:-200% 0}}
+.skc{pointer-events:none}
+.skc .l1{height:12px;margin:12px 0 8px;border-radius:6px}
+.skc .l2{height:12px;width:60%;margin-bottom:10px;border-radius:6px}
+/* banner */
+.bn{position:relative;margin-top:14px;border-radius:24px;overflow:hidden;aspect-ratio:16/8;min-height:170px;box-shadow:0 10px 26px rgba(10,132,255,.18);background:#e9edf6;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .bt{display:flex;height:100%;transition:transform .5s ease}
 .bs{flex:none;width:100%;height:100%;position:relative;cursor:pointer;overflow:hidden}
 .bs img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
@@ -87,42 +93,39 @@ label{font-size:13px;font-weight:600;color:var(--mut);margin-left:4px}
 .bdots{position:absolute;bottom:9px;left:0;right:0;display:flex;justify-content:center;gap:6px}
 .bdots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.6);transition:.3s}
 .bdots i.on{background:#fff;width:18px;border-radius:4px}
-.dock{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);width:min(400px,calc(100% - 40px));display:flex;justify-content:space-around;align-items:flex-end;padding:7px 6px 6px;border-radius:28px;z-index:60;
-  background:rgba(255,255,255,.55);
-  backdrop-filter:blur(14px) saturate(170%);-webkit-backdrop-filter:blur(14px) saturate(170%);
-  border:1px solid rgba(255,255,255,.7);
-  box-shadow:0 8px 24px rgba(25,60,140,.18),inset 0 1px 0 rgba(255,255,255,.75)}
+/* bottom dock (solid) */
+.dock{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);width:min(400px,calc(100% - 40px));display:flex;justify-content:space-around;align-items:flex-end;padding:7px 6px 6px;border-radius:28px;z-index:60;background:rgba(255,255,255,.55);backdrop-filter:blur(14px) saturate(170%);-webkit-backdrop-filter:blur(14px) saturate(170%);border:1px solid rgba(255,255,255,.7);box-shadow:0 8px 24px rgba(25,60,140,.18),inset 0 1px 0 rgba(255,255,255,.75)}
 .dk{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:700;color:#24365e;cursor:pointer;background:none;border:0;text-shadow:0 1px 6px rgba(255,255,255,.7)}
 .dk .ic{position:relative;width:38px;height:38px;border-radius:13px;display:grid;place-items:center;transition:.35s cubic-bezier(.34,1.56,.64,1)}
 .dk svg{width:21px;height:21px}
 .dk.on{color:#4b3fd6}
-.dk.on .ic{background:linear-gradient(145deg,#2f9bff,#5e5ce6);color:#fff;transform:translateY(-6px) scale(1.06);box-shadow:0 8px 18px rgba(10,132,255,.45)}
+.dk.on .ic{background:linear-gradient(145deg,#2f9bff,#5e5ce6);color:#fff;transform:translateY(-6px) scale(1.06);box-shadow:0 8px 18px rgba(10,132,255,.4)}
 .bd{position:absolute;top:-5px;right:-5px;background:var(--bad);color:#fff;font-style:normal;font-size:10px;min-width:17px;height:17px;border-radius:9px;display:grid;place-items:center;padding:0 4px;border:2px solid #fff}
-.sheet-bg{position:fixed;inset:0;background:rgba(10,25,60,.35);backdrop-filter:blur(6px);z-index:100;display:flex;align-items:flex-end;justify-content:center;animation:fade .25s}
-.sheet{width:min(620px,100%);max-height:90vh;overflow:auto;padding:18px 18px 26px;border-radius:30px 30px 0 0;background:rgba(255,255,255,.92);animation:up .35s cubic-bezier(.2,.9,.3,1)}
-@media(min-width:700px){.sheet-bg{align-items:center}.sheet{border-radius:30px}}
+.sheet-bg{position:fixed;inset:0;background:rgba(10,25,60,.4);z-index:100;display:flex;align-items:flex-end;justify-content:center;animation:fade .25s}
+.sheet{width:min(620px,100%);max-height:90vh;overflow:auto;padding:18px 18px 26px;border-radius:28px 28px 0 0;background:#fff;animation:up .35s cubic-bezier(.2,.9,.3,1)}
+@media(min-width:700px){.sheet-bg{align-items:center}.sheet{border-radius:28px}}
 .grab{width:44px;height:5px;border-radius:5px;background:rgba(0,0,0,.18);margin:0 auto 14px}
 @keyframes up{from{transform:translateY(60px);opacity:0}}
 @keyframes fade{from{opacity:0}}
 .row{display:flex;gap:12px;align-items:center;padding:12px;margin-bottom:10px}
-.row .th{width:64px;height:64px;border-radius:16px;flex:none;overflow:hidden;display:grid;place-items:center;background:linear-gradient(145deg,#fff,#cfe0ff)}
-.row .th img{width:100%;height:100%;object-fit:cover}
+.row .th{width:64px;height:64px;border-radius:14px;flex:none;overflow:hidden;display:grid;place-items:center;background:#f1f4fb}
+.row .th{position:relative}.row .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .row .th .emo{font-size:34px}
 .grow{flex:1;min-width:0}
 .mut{color:var(--mut);font-size:13px}
 .qty{display:flex;align-items:center;gap:10px}
-.qty button{width:32px;height:32px;border-radius:11px;border:1px solid var(--stroke);background:rgba(255,255,255,.8);font-size:18px;font-weight:700;cursor:pointer}
+.qty button{width:32px;height:32px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:18px;font-weight:700;cursor:pointer}
 .tag{display:inline-block;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700;background:#e6f0ff;color:var(--blue)}
 .tag.Pending{background:#fff3dc;color:#c77700}.tag.Confirmed{background:#e3f0ff;color:#0a6ad8}.tag.Shipped{background:#efe6ff;color:#6c3ed8}.tag.Delivered{background:#dcf8e4;color:#1a9a3f}.tag.Cancelled{background:#ffe4e2;color:#d6372d}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
 .stat{padding:16px}
 .stat b{display:block;font-size:24px;margin-top:4px}
-.tabs{display:flex;background:rgba(255,255,255,.6);border-radius:16px;padding:4px;margin-bottom:12px}
-.tabs button{flex:1;border:0;background:none;padding:11px;border-radius:13px;font-weight:700;cursor:pointer;color:var(--mut)}
-.tabs button.on{background:#fff;color:var(--blue);box-shadow:0 3px 10px rgba(0,0,0,.08)}
+.tabs{display:flex;background:#eef1f8;border-radius:14px;padding:4px;margin-bottom:12px}
+.tabs button{flex:1;border:0;background:none;padding:11px;border-radius:11px;font-weight:700;cursor:pointer;color:var(--mut)}
+.tabs button.on{background:#fff;color:var(--blue);box-shadow:0 2px 8px rgba(0,0,0,.08)}
 .card{padding:16px;margin-bottom:12px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.toast{position:fixed;top:18px;left:50%;transform:translateX(-50%) translateY(-90px);padding:13px 20px;border-radius:18px;z-index:300;font-weight:700;background:rgba(11,27,58,.92);color:#fff;transition:.4s cubic-bezier(.2,.9,.3,1);max-width:90%;text-align:center}
+.toast{position:fixed;top:18px;left:50%;transform:translateX(-50%) translateY(-90px);padding:13px 20px;border-radius:16px;z-index:300;font-weight:700;background:rgba(15,27,54,.94);color:#fff;transition:.4s cubic-bezier(.2,.9,.3,1);max-width:90%;text-align:center}
 .toast.show{transform:translateX(-50%) translateY(0)}
 .empty{text-align:center;padding:40px 10px;color:var(--mut)}
 .empty .emo{font-size:56px;display:block;margin-bottom:8px}
@@ -133,7 +136,7 @@ label{font-size:13px;font-weight:600;color:var(--mut);margin-left:4px}
 .pgtxt{font-size:14.5px;line-height:1.8;color:#33456b;white-space:pre-wrap;word-break:break-word}
 
 /* ===== dark footer ===== */
-.foot{margin:28px 0 0;padding:26px 18px 120px;background:#080c18;color:#c9d1e3;border-radius:30px 30px 0 0;font-size:15px}
+.foot{margin:28px 0 0;padding:26px 18px 120px;background:#080c18;color:#c9d1e3;border-radius:28px 28px 0 0;font-size:15px}
 .foot .in{max-width:1068px;margin:0 auto}
 .foot .fdesc{font-size:16px;line-height:1.7;color:#9aa5bd;white-space:pre-wrap}
 .foot .fgrid{display:grid;grid-template-columns:1fr 1.15fr;gap:8px 18px;align-items:start}
@@ -160,7 +163,7 @@ label{font-size:13px;font-weight:600;color:var(--mut);margin-left:4px}
 .foot .dev a{color:#c9d1e3;font-weight:800;text-decoration:none}
 
 /* floating buttons */
-.fab{position:fixed;right:14px;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;line-height:1;border:0;cursor:pointer;color:#fff;box-shadow:0 10px 22px rgba(0,0,0,.28);z-index:55;text-decoration:none}
+.fab{position:fixed;right:14px;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;line-height:1;border:0;cursor:pointer;color:#fff;box-shadow:0 8px 20px rgba(0,0,0,.25);z-index:55;text-decoration:none}
 .fab:active{transform:scale(.93)}
 .fab svg{width:26px;height:26px}
 #fab{bottom:104px;background:linear-gradient(145deg,#2f6bff,#1d4ed8);font-size:26px}
@@ -170,19 +173,21 @@ label{font-size:13px;font-weight:600;color:var(--mut);margin-left:4px}
 </style>
 </head>
 <body>
-<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
 
 <header class="top glass">
-  <div class="brand" id="brand" onclick="mode==='store'&&go('home')"></div>
+  <div class="brand" id="brand" onclick="mode==='store'&&go('home')"><div class="logo-fb sk"></div><span>Take <b>Gadget</b> Bangla</span></div>
   <span id="topbtn"></span>
 </header>
-<main class="wrap" id="app"></main>
+<main class="wrap" id="app"><div class="bn sk"></div></main>
 <footer class="foot" id="foot"></footer>
 <a class="fab" id="fab" style="display:none" aria-label="Call Support"></a>
 <a class="fab" id="fwa" style="display:none" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"></a>
 <button class="fab" id="fup" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})"></button>
 <nav class="dock" id="dock"></nav>
 <div id="sheet"></div>
+
+<!-- show the saved logo instantly, before Firebase even loads -->
+<script>try{var _l=localStorage.getItem('tgb_logo');if(_l){document.getElementById('brand').innerHTML='<div class="logo-fb logo-img"><img src="'+_l+'" alt=""></div><span>Take <b>Gadget</b> Bangla</span>'}}catch(e){}</script>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -198,25 +203,48 @@ firebase.initializeApp({
   appId: "1:667115281982:web:1be721347741ef25f8bb6f"
 });
 const auth = firebase.auth(), db = firebase.firestore();
-/* In-memory cache, filled by realtime listeners */
-const C = { p: [], o: [], u: [], cfg: {}, pages: {}, logo: null, b: [null, null, null, null] };
+/* offline cache inside the browser: second visit loads almost instantly */
+db.enablePersistence({ synchronizeTabs: true }).catch(() => {});
+
+/* ---- local cache (instant first paint) ---- */
+const LS = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
+const LW = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
+const C = {
+  p: LS('tgb_p', []), o: [], u: [],
+  cfg: LS('tgb_cfg', {}), pages: LS('tgb_pages', {}),
+  logo: localStorage.getItem('tgb_logo') || null,
+  b: LS('tgb_b', [null, null, null, null])
+};
+/* L = "has data arrived?"  p: products, s: settings */
+const L = { p: C.p.length > 0, s: !!localStorage.getItem('tgb_ok') };
 let S = null, unsubs = [];
 const mail = id => { id = String(id || '').trim().toLowerCase(); return id.includes('@') ? id : id.replace(/\D/g, '') + '@tgb.app'; };
+let rq = 0;
 const refresh = () => {
-  const a = document.activeElement;
-  if (a && a.closest && a.closest('#app') && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) return;
-  render();
+  if (rq) return;
+  rq = requestAnimationFrame(() => {
+    rq = 0;
+    const a = document.activeElement;
+    if (a && a.closest && a.closest('#app') && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) return;
+    render();
+  });
 };
 const dbErr = e => { console.error(e); TG.toast('Database error: ' + (e.code || e.message)); };
 
-/* logo helper: shows uploaded logo, or the default TG badge */
+/* logo: uploaded logo, or default TG badge (grey shimmer while settings are still loading) */
 const lg = (st = '') => C.logo
   ? `<div class="logo-fb logo-img" style="${st}"><img src="${C.logo}" alt=""></div>`
-  : `<div class="logo-fb" style="${st}">TG</div>`;
+  : (L.s ? `<div class="logo-fb" style="${st}">TG</div>` : `<div class="logo-fb sk" style="${st}"></div>`);
 
-db.collection('products').onSnapshot(s => { C.p = s.docs.map(d => ({ ...d.data(), id: d.id })); refresh(); }, dbErr);
+function cacheP() { if (!LW('tgb_p', C.p)) LW('tgb_p', C.p.map(p => ({ ...p, img: null }))); }
+db.collection('products').onSnapshot(s => {
+  if (s.empty && s.metadata.fromCache) return; /* wait for the server, don't flash "No products" */
+  C.p = s.docs.map(d => ({ ...d.data(), id: d.id }));
+  L.p = true; cacheP(); refresh();
+}, dbErr);
 /* settings collection: main (texts), pages (footer pages), logo, banner1..banner4 */
 db.collection('settings').onSnapshot(s => {
+  if (s.empty && s.metadata.fromCache) return;
   C.cfg = {}; C.pages = {}; C.logo = null; C.b = [null, null, null, null];
   s.docs.forEach(d => {
     const x = d.data();
@@ -225,6 +253,9 @@ db.collection('settings').onSnapshot(s => {
     else if (d.id === 'logo') C.logo = x.img || null;
     else { const m = d.id.match(/^banner(\d)$/); if (m && m[1] >= 1 && m[1] <= 4) C.b[m[1] - 1] = x; }
   });
+  L.s = true;
+  LW('tgb_cfg', C.cfg); LW('tgb_pages', C.pages); LW('tgb_b', C.b);
+  try { C.logo ? localStorage.setItem('tgb_logo', C.logo) : localStorage.removeItem('tgb_logo'); localStorage.setItem('tgb_ok', '1'); } catch (e) {}
   refresh();
 }, dbErr);
 
@@ -258,17 +289,40 @@ const TG = (() => {
     about: 'Genuine products at honest prices, delivered all over Bangladesh. Cash on delivery available — pay when it reaches your door.',
     email: '', wa: '', pb: true, pn: true, pr: false
   };
+  const U = id => 'https://images.unsplash.com/photo-' + id + '?auto=format&fit=crop&w=600&q=70';
   const seed = [
-    { id: 'p1', name: 'Smartphone Pro Max 256GB', cat: 'Mobile', price: 52999, old: 57999, stock: 12, emoji: '📱', feat: true, desc: '6.7" AMOLED display, 50MP camera, fast charging.' },
-    { id: 'p2', name: 'Gaming Laptop Core i7', cat: 'Computer', price: 89500, old: 95000, stock: 5, emoji: '💻', feat: true, desc: '16GB RAM, 512GB SSD, RTX graphics card.' },
-    { id: 'p3', name: 'Wireless Earbuds (ANC)', cat: 'Audio', price: 2490, old: 3200, stock: 40, emoji: '🎧', feat: true, desc: 'Noise cancellation, 30 hours battery backup.' },
-    { id: 'p4', name: '65W GaN Fast Charger', cat: 'Accessories', price: 1450, old: 1800, stock: 60, emoji: '🔌', feat: false, desc: 'Charges both laptop and phone, compact design.' },
-    { id: 'p5', name: 'Type-C Data Cable 1m', cat: 'Accessories', price: 350, old: 450, stock: 120, emoji: '🪢', feat: false, desc: 'Durable braided nylon cable.' },
-    { id: 'p6', name: 'Smart Watch Series 9', cat: 'Gadget', price: 6990, old: 8500, stock: 18, emoji: '⌚', feat: true, desc: 'Heart rate, SpO2, Bluetooth calling.' },
-    { id: 'p7', name: 'Bluetooth Speaker Boom', cat: 'Audio', price: 3200, old: 3800, stock: 25, emoji: '🔊', feat: false, desc: 'Waterproof with deep bass.' },
-    { id: 'p8', name: 'Wireless Mouse', cat: 'Computer', price: 890, old: 1100, stock: 70, emoji: '🖱️', feat: false, desc: 'Silent click, rechargeable.' },
-    { id: 'p9', name: 'Power Bank 20000mAh', cat: 'Accessories', price: 2150, old: 2600, stock: 35, emoji: '🔋', feat: true, desc: '22.5W fast charge, dual output.' },
-    { id: 'p10', name: 'Tablet 11" Wi-Fi', cat: 'Mobile', price: 28900, old: 31500, stock: 8, emoji: '📲', feat: false, desc: 'Perfect for study and entertainment.' }
+    { id: 'p1', name: 'Smartphone Pro Max 256GB', cat: 'Mobile', price: 52999, old: 57999, stock: 12, emoji: '📱', feat: true, desc: '6.7" AMOLED display, 50MP camera, fast charging.', img: U('1511707171634-5f897ff02aa9') },
+    { id: 'p2', name: 'Android Flagship 5G 128GB', cat: 'Mobile', price: 38999, old: 42500, stock: 15, emoji: '📱', feat: true, desc: '5G ready, 120Hz screen, all-day battery.', img: U('1598327105666-5b89351aff97') },
+    { id: 'p3', name: 'Premium Smartphone 128GB', cat: 'Mobile', price: 46500, old: 49900, stock: 9, emoji: '📱', feat: false, desc: 'Smooth performance, sharp camera, premium build.', img: U('1580910051074-3eb694886505') },
+    { id: 'p4', name: 'Budget Smartphone 64GB', cat: 'Mobile', price: 11990, old: 13500, stock: 40, emoji: '📱', feat: false, desc: 'Great value phone for everyday use.', img: U('1592899677977-9c10ca588bbd') },
+    { id: 'p5', name: 'Tablet 11" Wi-Fi', cat: 'Mobile', price: 28900, old: 31500, stock: 8, emoji: '📲', feat: false, desc: 'Perfect for study and entertainment.', img: U('1544244015-0df4b3ffc6b0') },
+    { id: 'p6', name: 'Tablet Pro 12.9" 256GB', cat: 'Mobile', price: 54900, old: 59000, stock: 6, emoji: '📲', feat: true, desc: 'Large display, stylus support, powerful chip.', img: U('1561154464-82e9adf32764') },
+    { id: 'p7', name: 'Gaming Laptop Core i7', cat: 'Computer', price: 89500, old: 95000, stock: 5, emoji: '💻', feat: true, desc: '16GB RAM, 512GB SSD, RTX graphics card.', img: U('1593642632823-8f785ba67e45') },
+    { id: 'p8', name: 'Ultrabook 14" Core i5', cat: 'Computer', price: 64500, old: 69000, stock: 10, emoji: '💻', feat: true, desc: 'Slim, light, long battery life.', img: U('1517336714731-489689fd1ca8') },
+    { id: 'p9', name: 'Business Laptop Ryzen 5', cat: 'Computer', price: 56900, old: 61000, stock: 11, emoji: '💻', feat: false, desc: 'Reliable laptop for office and study.', img: U('1496181133206-80ce9b88a853') },
+    { id: 'p10', name: 'Creator Laptop 16GB', cat: 'Computer', price: 74900, old: 79500, stock: 7, emoji: '💻', feat: false, desc: 'Colour-accurate display for editing work.', img: U('1525547719571-a2d4ac8945e2') },
+    { id: 'p11', name: 'Mechanical Keyboard RGB', cat: 'Computer', price: 2850, old: 3400, stock: 30, emoji: '⌨️', feat: false, desc: 'Clicky switches with RGB backlight.', img: U('1587829741301-dc798b83add3') },
+    { id: 'p12', name: 'Wireless Mouse', cat: 'Computer', price: 890, old: 1100, stock: 70, emoji: '🖱️', feat: false, desc: 'Silent click, rechargeable.', img: U('1527864550417-7fd91fc51a46') },
+    { id: 'p13', name: '27" Full HD Monitor', cat: 'Computer', price: 17900, old: 19500, stock: 14, emoji: '🖥️', feat: false, desc: 'IPS panel, 75Hz, thin bezels.', img: U('1527443224154-c4a3942d3acf') },
+    { id: 'p14', name: 'Wireless Keyboard Combo', cat: 'Computer', price: 1650, old: 1999, stock: 35, emoji: '⌨️', feat: false, desc: 'Keyboard and mouse set, 2.4GHz.', img: U('1595225476474-87563907a212') },
+    { id: 'p15', name: 'Wi-Fi Router AC1200', cat: 'Computer', price: 2450, old: 2990, stock: 28, emoji: '📡', feat: false, desc: 'Dual band, strong coverage for the whole home.', img: U('1606904825846-647eb07f5be2') },
+    { id: 'p16', name: 'Wireless Earbuds (ANC)', cat: 'Audio', price: 2490, old: 3200, stock: 40, emoji: '🎧', feat: true, desc: 'Noise cancellation, 30 hours battery backup.', img: U('1590658268037-6bf12165a8df') },
+    { id: 'p17', name: 'Over-Ear Headphones', cat: 'Audio', price: 3890, old: 4500, stock: 22, emoji: '🎧', feat: true, desc: 'Deep bass, soft ear cushions, Bluetooth 5.3.', img: U('1505740420928-5e560c06d30e') },
+    { id: 'p18', name: 'Studio Headphones Pro', cat: 'Audio', price: 5990, old: 6900, stock: 12, emoji: '🎧', feat: false, desc: 'Balanced sound for music and gaming.', img: U('1583394838336-acd977736f90') },
+    { id: 'p19', name: 'Bluetooth Speaker Boom', cat: 'Audio', price: 3200, old: 3800, stock: 25, emoji: '🔊', feat: false, desc: 'Waterproof with deep bass.', img: U('1608043152269-423dbba4e7e1') },
+    { id: 'p20', name: 'Portable Party Speaker', cat: 'Audio', price: 4590, old: 5200, stock: 16, emoji: '🔊', feat: false, desc: 'Powerful sound with colourful lights.', img: U('1545454675-3531b543be5d') },
+    { id: 'p21', name: 'True Wireless Earbuds Lite', cat: 'Audio', price: 1290, old: 1699, stock: 55, emoji: '🎧', feat: false, desc: 'Light and comfortable, 20 hours playtime.', img: U('1606220588913-b3aacb4d2f46') },
+    { id: 'p22', name: 'Smart Watch Series 9', cat: 'Gadget', price: 6990, old: 8500, stock: 18, emoji: '⌚', feat: true, desc: 'Heart rate, SpO2, Bluetooth calling.', img: U('1546868871-7041f2a55e12') },
+    { id: 'p23', name: 'Fitness Smart Band', cat: 'Gadget', price: 2290, old: 2800, stock: 45, emoji: '⌚', feat: false, desc: 'Steps, sleep and heart-rate tracking.', img: U('1579586337278-3befd40fd17a') },
+    { id: 'p24', name: 'Classic Analog Watch', cat: 'Gadget', price: 3490, old: 4200, stock: 20, emoji: '⌚', feat: false, desc: 'Timeless look with steel strap.', img: U('1523275335684-37898b6baf30') },
+    { id: 'p25', name: 'Action Camera 4K', cat: 'Gadget', price: 7490, old: 8900, stock: 13, emoji: '📷', feat: false, desc: '4K video, waterproof case included.', img: U('1502920917128-1aa500764cbd') },
+    { id: 'p26', name: 'Mirrorless Camera Kit', cat: 'Gadget', price: 58900, old: 63000, stock: 4, emoji: '📷', feat: false, desc: '24MP sensor with kit lens.', img: U('1516035069371-29a1b244cc32') },
+    { id: 'p27', name: 'Drone with 4K Camera', cat: 'Gadget', price: 24900, old: 27500, stock: 6, emoji: '🚁', feat: true, desc: 'Foldable drone, 30 min flight time.', img: U('1473968512647-3e447244af8f') },
+    { id: 'p28', name: 'Game Controller Wireless', cat: 'Gadget', price: 3290, old: 3900, stock: 26, emoji: '🎮', feat: false, desc: 'Works with PC and mobile, rechargeable.', img: U('1606144042614-b2417e99c4e3') },
+    { id: 'p29', name: 'VR Headset', cat: 'Gadget', price: 12900, old: 14500, stock: 8, emoji: '🥽', feat: false, desc: 'Immersive virtual reality experience.', img: U('1622979135225-d2ba269cf1ac') },
+    { id: 'p30', name: 'Power Bank 20000mAh', cat: 'Accessories', price: 2150, old: 2600, stock: 35, emoji: '🔋', feat: true, desc: '22.5W fast charge, dual output.', img: U('1609091839311-d5365f9ff1c5') },
+    { id: 'p31', name: '65W GaN Fast Charger', cat: 'Accessories', price: 1450, old: 1800, stock: 60, emoji: '🔌', feat: false, desc: 'Charges both laptop and phone, compact design.', img: U('1583863788434-e58a36330cf0') },
+    { id: 'p32', name: 'Type-C Data Cable 1m', cat: 'Accessories', price: 350, old: 450, stock: 120, emoji: '🪢', feat: false, desc: 'Durable braided nylon cable.', img: U('1625723044792-44de16ccb4b9') }
   ];
 
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -295,7 +349,7 @@ const TG = (() => {
     wa: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.700-5A8.500 8.500 0 1 1 8 19.300z"/><path d="M9 9.500c.5 2.500 2.500 4.500 5 5l1.200-1.200-2-1-.8.700c-.8-.4-1.500-1.100-1.900-1.900l.7-.8-1-2z" fill="currentColor" stroke="none"/></svg>',
     up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5M5 12l7-7 7 7"/></svg>'
   };
-  const vis = p => p.img ? `<img src="${p.img}" alt="">` : `<span class="emo">${esc(p.emoji || '📦')}</span>`;
+  const vis = p => `<span class="emo">${esc(p.emoji || '📦')}</span>` + (p.img ? `<img src="${p.img}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : '');
   const dockHTML = (items, active, badges = {}) => items.map(([k, l, i]) => `<button class="dk ${k === active ? 'on' : ''}" data-nav="${k}"><span class="ic">${i}${badges[k] ? `<em class="bd">${badges[k]}</em>` : ''}</span>${l}</button>`).join('');
 
   let tt;
@@ -429,10 +483,11 @@ function bnStart(x) { bx = x; }
 function bnEnd(x) { const dx = x - bx; if (Math.abs(dx) > 40) { bnNext(dx < 0 ? 1 : -1); startBn(); } }
 function startBn() { clearInterval(bTimer); bTimer = setInterval(() => { if ($('#bt')) bnNext(1); }, 4000); }
 function bannerHTML() {
+  if (!L.s) return '<div class="bn sk"></div>'; /* no default-banner flash while settings load */
   const sl = slideList();
   if (bi >= sl.length) bi = 0;
-  const slides = sl.map(s => s.real
-    ? `<div class="bs" onclick="go('shop')"><img src="${s.img}" alt="" draggable="false">${s.title ? `<div class="bc">${esc(s.title)}</div>` : ''}</div>`
+  const slides = sl.map((s, n) => s.real
+    ? `<div class="bs" onclick="go('shop')"><img src="${s.img}" alt="" draggable="false" ${n ? 'loading="lazy"' : ''}>${s.title ? `<div class="bc">${esc(s.title)}</div>` : ''}</div>`
     : `<div class="bs def ${s.g}" onclick="go('shop')"><h1>${esc(s.h)}</h1><p>${esc(s.p)}</p><button class="btn" onclick="event.stopPropagation();go('shop')">Shop Now →</button><span class="big">${s.e}</span></div>`).join('');
   return `<div class="bn" ontouchstart="bnStart(event.touches[0].clientX)" ontouchend="bnEnd(event.changedTouches[0].clientX)" onmousedown="bnStart(event.clientX)" onmouseup="bnEnd(event.clientX)">
     <div class="bt" id="bt" style="transform:translateX(-${bi * 100}%)">${slides}</div>
@@ -443,6 +498,7 @@ function bannerHTML() {
 const cartCount = () => TG.cart().reduce((a, b) => a + b.q, 0);
 const prod = id => TG.products().find(p => p.id === id);
 const cats = () => ['All', ...new Set(TG.products().map(p => p.cat))];
+const skGrid = n => `<div class="grid">${Array(n).fill('<div class="pc glass skc"><div class="pv sk"></div><div class="sk l1"></div><div class="sk l2"></div></div>').join('')}</div>`;
 
 function storeRender() {
   $('#dock').style.display = '';
@@ -450,7 +506,7 @@ function storeRender() {
   $('#dock').innerHTML = TG.dockHTML([['home', 'Home', I.home], ['shop', 'Shop', I.shop], ['cart', 'Cart', I.cart], ['profile', 'Profile', I.user]], view === 'product' ? 'shop' : view, { cart: cartCount() });
   $('#app').innerHTML = V[view]();
   clearInterval(bTimer);
-  if (view === 'home' && slideList().length > 1) startBn();
+  if (view === 'home' && L.s && slideList().length > 1) startBn();
 }
 
 const card = p => {
@@ -467,6 +523,7 @@ const card = p => {
 
 const V = {
   home() {
+    if (!L.p) return `${bannerHTML()}<h2>All Products</h2>${skGrid(6)}`;
     const ps = TG.products(), feat = ps.filter(p => p.feat);
     return `${bannerHTML()}
     <h2>Categories</h2>
@@ -475,12 +532,14 @@ const V = {
     <h2>All Products</h2>${ps.length ? `<div class="grid">${ps.map(card).join('')}</div>` : '<div class="empty"><span class="emo">📦</span>No products yet</div>'}`;
   },
   shop() {
+    if (!L.p) return `<div class="sk" style="height:46px;border-radius:14px;margin-top:14px"></div><br>${skGrid(6)}`;
     const ps = TG.products().filter(p => (cat === 'All' || p.cat === cat) && p.name.toLowerCase().includes(q.toLowerCase()));
     return `<input id="q" placeholder="🔍 Search products..." value="${esc(q)}" oninput="q=this.value;shopList()" style="margin-top:14px">
     <div class="chips">${cats().map(x => `<div class="chip ${x === cat ? 'on' : ''}" onclick="cat='${x}';render()">${esc(x)}</div>`).join('')}</div>
     <div class="grid" id="list">${ps.length ? ps.map(card).join('') : '<div class="empty"><span class="emo">🔎</span>No products found</div>'}</div>`;
   },
   product() {
+    if (!L.p) return `<div style="margin-top:14px"><button class="icon-btn" onclick="back()" aria-label="Back">${I.back}</button></div><div class="pd"><div class="pv big sk"></div><div class="card glass"><div class="sk" style="height:26px;border-radius:8px;margin-bottom:12px"></div><div class="sk" style="height:34px;width:50%;border-radius:8px"></div></div></div>`;
     const p = prod(pid);
     if (!p) return `<div class="empty"><span class="emo">😕</span>Product not found<br><br><button class="btn" onclick="go('shop')">Back to Shop</button></div>`;
     const dis = p.stock <= 0 ? 'disabled' : '';
@@ -503,6 +562,7 @@ const V = {
     ${rel.length ? `<h2>You may also like</h2><div class="hsc">${rel.map(card).join('')}</div>` : ''}`;
   },
   cart() {
+    if (!L.p) return `<h2>🛒 My Cart</h2>${skGrid(2)}`;
     const items = TG.cart().map(c => ({ ...c, p: prod(c.id) })).filter(c => c.p);
     if (!items.length) return `<div class="empty"><span class="emo">🛒</span>Your cart is empty<br><br><button class="btn" onclick="go('shop')">Start Shopping</button></div>`;
     const sub = items.reduce((a, c) => a + c.p.price * c.q, 0), del = TG.cfg().delivery;
@@ -654,7 +714,7 @@ const AP = {
   prod() {
     const ps = TG.products();
     return `<div style="display:flex;justify-content:space-between;align-items:center"><h2>📦 Products (${ps.length})</h2><button class="btn" onclick="editP()">+ Add Product</button></div>` +
-      (ps.length ? '' : `<div class="card glass" style="text-align:center"><div class="mut" style="margin-bottom:10px">No products yet. Add the 10 sample products with one tap:</div><button class="btn" onclick="seedP()">Upload Sample Products</button></div>`) +
+      `<div class="card glass" style="text-align:center"><div class="mut" style="margin-bottom:10px">Add ${TG.seed.length} demo products (with photos) in one tap:</div><button class="btn" onclick="seedP()">Add Demo Products</button></div>` +
       ps.map(p => `<div class="row glass">${thumb(p)}<div class="grow"><b style="font-size:14px">${esc(p.name)}</b><div class="mut">${esc(p.cat)} • Stock ${p.stock}</div><b style="color:var(--blue)">${money(p.price)}</b>${p.feat ? ' ⭐' : ''}</div>
       <div style="display:flex;flex-direction:column;gap:6px"><button class="btn sm ghost" onclick="editP('${p.id}')">Edit</button><button class="btn sm red" onclick="delP('${p.id}')">Delete</button></div></div>`).join('');
   },
@@ -713,8 +773,8 @@ function setSt(id, st) { db.doc('orders/' + id).update({ status: st }).then(() =
 function delP(id) { if (confirm('Delete this product?')) db.doc('products/' + id).delete().catch(dbErr); }
 async function seedP() {
   const b = db.batch();
-  TG.seed.forEach(p => { const { id, ...rest } = p; b.set(db.doc('products/' + id), { ...rest, img: null }); });
-  try { await b.commit(); TG.toast('✅ Sample products added'); } catch (e) { dbErr(e); }
+  TG.seed.forEach(p => { const { id, ...rest } = p; b.set(db.doc('products/' + id), rest); });
+  try { await b.commit(); TG.toast('✅ Demo products added'); } catch (e) { dbErr(e); }
 }
 function editP(id) {
   const p = id ? TG.products().find(x => x.id === id) : { name: '', cat: 'Mobile', price: '', old: '', stock: 10, emoji: '📦', desc: '', feat: false };
