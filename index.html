@@ -131,6 +131,17 @@ label{font-size:13px;font-weight:600;color:var(--mut);margin-left:4px}
 .center{min-height:80vh;display:grid;place-items:center;padding:16px}
 .pgtxt{font-size:14.5px;line-height:1.8;color:#c4d2ee;white-space:pre-wrap;word-break:break-word}
 
+/* ===== maintenance / fast mode / admin tools ===== */
+.maint{text-align:center;padding:28px;width:min(440px,100%)}
+.maint .emo{font-size:56px;display:block;margin:4px 0}
+.mbar{margin-top:14px;padding:10px 14px;border-radius:14px;background:#3a2a0e;color:#ffb347;font-weight:700;font-size:13px;text-align:center;border:1px solid #6b4a1b}
+.chk{display:flex;gap:8px;align-items:center;margin:8px 0}
+.chk input{width:20px;margin:0}
+.kv{word-break:break-all;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;color:#c4d2ee}
+.fast *{transition:none!important;animation:none!important}
+.fast .glass,.fast .dock{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.fast .glass{box-shadow:none}
+
 /* ===== dark footer ===== */
 .foot{margin:28px 0 0;padding:26px 18px 120px;background:#060b18;color:#c9d1e3;border-radius:28px 28px 0 0;font-size:15px}
 .foot .in{max-width:1068px;margin:0 auto}
@@ -187,6 +198,7 @@ option{background:#0b1630;color:#eaf1ff}
 /* default PRIME GPS logo (used until a logo is uploaded from Admin > Settings) */
 var DEF_LOGO="__LOGO__";
 try{var _l=localStorage.getItem('tgb_logo')||DEF_LOGO;if(_l){document.getElementById('brand').innerHTML='<div class="logo-fb logo-img"><img src="'+_l+'" alt=""></div><span>PRIME <b>GPS</b></span>'}}catch(e){}
+try{var _c=JSON.parse(localStorage.getItem('tgb_cfg')||'{}');if(_c&&_c.fast)document.body.classList.add('fast')}catch(e){}
 </script>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -208,7 +220,7 @@ db.enablePersistence({ synchronizeTabs: true }).catch(() => {});
 const LS = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
 const LW = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
 const C = {
-  p: LS('tgb_p', []), o: [], u: [],
+  p: LS('tgb_p', []), o: [], u: [], a: [], k: [],
   cfg: LS('tgb_cfg', {}), pages: LS('tgb_pages', {}),
   logo: localStorage.getItem('tgb_logo') || DEF_LOGO,
   b: LS('tgb_b', [null, null, null, null])
@@ -256,7 +268,7 @@ db.collection('settings').onSnapshot(s => {
 }, dbErr);
 
 auth.onAuthStateChanged(async u => {
-  unsubs.forEach(f => f()); unsubs = []; C.o = []; C.u = []; S = null;
+  unsubs.forEach(f => f()); unsubs = []; C.o = []; C.u = []; C.a = []; C.k = []; S = null;
   if (u) {
     let isAdmin = false;
     try { isAdmin = (await db.doc('admins/' + u.uid).get()).exists; } catch (e) {}
@@ -264,6 +276,8 @@ auth.onAuthStateChanged(async u => {
       S = { role: 'admin', name: 'Admin', id: u.uid };
       unsubs.push(db.collection('orders').onSnapshot(s => { C.o = s.docs.map(d => d.data()); refresh(); }, dbErr));
       unsubs.push(db.collection('users').onSnapshot(s => { C.u = s.docs.map(d => ({ ...d.data(), id: d.id })); refresh(); }, dbErr));
+      unsubs.push(db.collection('admins').onSnapshot(s => { C.a = s.docs.map(d => ({ ...d.data(), id: d.id })); refresh(); }, dbErr));
+      unsubs.push(db.doc('private/apikeys').onSnapshot(s => { C.k = s.exists ? (s.data().list || []) : []; refresh(); }, dbErr));
     } else {
       S = { role: 'user', name: u.displayName || 'User', id: u.uid };
       unsubs.push(db.collection('orders').where('uid', '==', u.uid).onSnapshot(s => { C.o = s.docs.map(d => d.data()); refresh(); }, dbErr));
@@ -283,7 +297,9 @@ const TG = (() => {
     store: 'PRIME GPS', phone: '01700000000', delivery: 60, banner: 'New Offer! Up to 10% OFF on all gadgets',
     support: '01797003025', loc: '', fb: '', yt: '', ig: '', tt: '',
     about: 'Genuine products at honest prices, delivered all over Bangladesh. Cash on delivery available — pay when it reaches your door.',
-    email: '', wa: '', pb: true, pn: true, pr: false
+    email: '', wa: '', pb: true, pn: true, pr: false,
+    maint: false, maintMsg: 'We are updating the website to serve you better. Please come back soon.',
+    fast: false
   };
   const U = id => 'https://images.unsplash.com/photo-' + id + '?auto=format&fit=crop&w=600&q=70';
   const seed = [
@@ -379,9 +395,14 @@ let mode = 'store', view = 'home', pid = null, pq = 1;
 let cat = 'All', q = '', authTab = 'login', av = 'dash', tmpImg = null;
 let tmpLogo = null, tmpB = {};
 let bi = 0, bTimer = null, bx = 0;
+let showAll = false, kshow = {};
+const FAST_LIMIT = 12;
 const CAT_ICON = { 'Mobile': '📱', 'Computer': '💻', 'Accessories': '🔌', 'Audio': '🎧', 'Gadget': '⌚' };
 const ST = ['Pending', 'Confirmed', 'Shipped', 'Delivered', 'Cancelled'];
 const PG = [['about', 'About us'], ['contact', 'Contact Us'], ['return', 'Return Policy'], ['privacy', 'Privacy Policy'], ['delivery', 'Delivery Policy'], ['faq', 'FAQ'], ['terms', 'Terms & Conditions']];
+
+const isAdm = () => !!(S && S.role === 'admin');
+const maintOn = () => !!TG.cfg().maint && !isAdm();
 
 function parseHash() {
   const h = location.hash;
@@ -401,11 +422,16 @@ document.addEventListener('click', e => {
   const d = e.target.closest('[data-nav]'); if (!d) return;
   if (mode === 'admin') { av = d.dataset.nav; render(); window.scrollTo(0, 0); } else go(d.dataset.nav);
 });
-window.addEventListener('scroll', () => { const u = $('#fup'); if (u && mode !== 'admin') u.style.display = window.scrollY > 300 ? 'grid' : 'none'; }, { passive: true });
+window.addEventListener('scroll', () => { const u = $('#fup'); if (u && mode !== 'admin' && !maintOn()) u.style.display = window.scrollY > 300 ? 'grid' : 'none'; }, { passive: true });
 function sheet(html) { $('#sheet').innerHTML = `<div class="sheet-bg" onclick="closeS()"><div class="sheet" onclick="event.stopPropagation()"><div class="grab"></div>${html}</div></div>`; }
 function closeS() { $('#sheet').innerHTML = ''; }
 function setBrand() { $('#brand').innerHTML = lg() + '<span>PRIME <b>GPS</b></span>'; }
-function render() { setBrand(); $('#app').classList.toggle('adm', mode === 'admin'); mode === 'admin' ? adminRender() : storeRender(); setFoot(); }
+function render() {
+  document.body.classList.toggle('fast', !!TG.cfg().fast);
+  setBrand(); $('#app').classList.toggle('adm', mode === 'admin');
+  mode === 'admin' ? adminRender() : storeRender();
+  setFoot();
+}
 function back() { history.length > 1 ? history.back() : go('shop'); }
 
 /* ---- footer + floating buttons ---- */
@@ -419,7 +445,7 @@ function showPage(k) {
 }
 function setFoot() {
   const f = $('#foot'), fab = $('#fab'), fwa = $('#fwa'), fup = $('#fup');
-  if (mode === 'admin') { f.style.display = 'none'; fab.style.display = 'none'; fwa.style.display = 'none'; fup.style.display = 'none'; return; }
+  if (mode === 'admin' || maintOn()) { f.style.display = 'none'; fab.style.display = 'none'; fwa.style.display = 'none'; fup.style.display = 'none'; return; }
   f.style.display = '';
   const c = TG.cfg();
   const cl = [...new Set(TG.products().map(p => p.cat))];
@@ -475,7 +501,7 @@ function bnShow() {
 function bnNext(d = 1) { const n = slideList().length; if (n < 2) return; bi = (bi + d + n) % n; bnShow(); }
 function bnStart(x) { bx = x; }
 function bnEnd(x) { const dx = x - bx; if (Math.abs(dx) > 40) { bnNext(dx < 0 ? 1 : -1); startBn(); } }
-function startBn() { clearInterval(bTimer); bTimer = setInterval(() => { if ($('#bt')) bnNext(1); }, 4000); }
+function startBn() { clearInterval(bTimer); if (TG.cfg().fast) return; bTimer = setInterval(() => { if ($('#bt')) bnNext(1); }, 4000); }
 function bannerHTML() {
   if (!L.s) return '<div class="bn sk"></div>';
   const sl = slideList();
@@ -494,12 +520,27 @@ const prod = id => TG.products().find(p => p.id === id);
 const cats = () => ['All', ...new Set(TG.products().map(p => p.cat))];
 const skGrid = n => `<div class="grid">${Array(n).fill('<div class="pc glass skc"><div class="pv sk"></div><div class="sk l1"></div><div class="sk l2"></div></div>').join('')}</div>`;
 
+const maintHTML = () => {
+  const c = TG.cfg(), sp = String(c.support || '').trim();
+  return `<div class="center"><div class="card glass maint">${lg('width:84px;height:84px;font-size:30px;margin:0 auto 10px')}
+    <span class="emo">🛠️</span><h2 style="margin:6px 0">Under Maintenance</h2>
+    <div class="pgtxt">${esc(c.maintMsg)}</div>
+    ${sp ? `<br><a class="btn" style="display:inline-block;text-decoration:none" href="tel:${esc(sp.replace(/\s/g, ''))}">📞 ${esc(sp)}</a>` : ''}</div></div>`;
+};
+
 function storeRender() {
+  clearInterval(bTimer);
+  if (maintOn()) {
+    $('#dock').style.display = 'none';
+    $('#topbtn').innerHTML = '';
+    $('#app').innerHTML = maintHTML();
+    return;
+  }
   $('#dock').style.display = '';
   $('#topbtn').innerHTML = `<button class="icon-btn" onclick="go('shop');setTimeout(()=>{var i=document.getElementById('q');i&&i.focus()},50)">${I.search}</button>`;
   $('#dock').innerHTML = TG.dockHTML([['home', 'Home', I.home], ['shop', 'Shop', I.shop], ['cart', 'Cart', I.cart], ['profile', 'Profile', I.user]], view === 'product' ? 'shop' : view, { cart: cartCount() });
-  $('#app').innerHTML = V[view]();
-  clearInterval(bTimer);
+  const note = (TG.cfg().maint && isAdm()) ? '<div class="mbar">🛠️ Maintenance mode is ON — only admins can see the store</div>' : '';
+  $('#app').innerHTML = note + V[view]();
   if (view === 'home' && L.s && slideList().length > 1) startBn();
 }
 
@@ -519,11 +560,14 @@ const V = {
   home() {
     if (!L.p) return `${bannerHTML()}<h2>All Products</h2>${skGrid(6)}`;
     const ps = TG.products(), feat = ps.filter(p => p.feat);
+    const lim = TG.cfg().fast && !showAll && ps.length > FAST_LIMIT;
+    const list = lim ? ps.slice(0, FAST_LIMIT) : ps;
     return `${bannerHTML()}
     <h2>Categories</h2>
     <div class="chips">${cats().filter(x => x !== 'All').map(x => `<div class="chip" onclick="cat='${x}';go('shop')">${CAT_ICON[x] || '📦'} ${esc(x)}</div>`).join('')}</div>
     ${feat.length ? `<h2>🔥 Featured Products</h2><div class="hsc">${feat.map(card).join('')}</div>` : ''}
-    <h2>All Products</h2>${ps.length ? `<div class="grid">${ps.map(card).join('')}</div>` : '<div class="empty"><span class="emo">📦</span>No products yet</div>'}`;
+    <h2>All Products</h2>${ps.length ? `<div class="grid">${list.map(card).join('')}</div>` : '<div class="empty"><span class="emo">📦</span>No products yet</div>'}
+    ${lim ? `<br><button class="btn ghost full" onclick="showAll=true;render()">Show all ${ps.length} products</button>` : ''}`;
   },
   shop() {
     if (!L.p) return `<div class="sk" style="height:46px;border-radius:14px;margin-top:14px"></div><br>${skGrid(6)}`;
@@ -620,6 +664,7 @@ function payInfo() {
   $('#pi').innerHTML = m === 'Cash on Delivery' ? '' : `<div class="card glass" style="margin:8px 0;padding:12px;font-size:14px">${m} (Send Money) number: <b>${esc(TG.cfg().phone)}</b><br>Send the payment, then enter the Transaction ID below.</div><input id="tx" placeholder="Transaction ID">`;
 }
 async function placeOrder() {
+  if (TG.cfg().maint && !isAdm()) return TG.toast('Website is under maintenance');
   const name = $('#cn').value.trim(), phone = $('#cp').value.trim(), addr = $('#ca').value.trim(), pay = $('#cm').value, tx = $('#tx') ? $('#tx').value.trim() : '';
   if (!name || !/^01\d{9}$/.test(phone) || addr.length < 8) return TG.toast('Enter a valid name, mobile number and address');
   if (pay !== 'Cash on Delivery' && !tx) return TG.toast('Enter the Transaction ID');
@@ -691,12 +736,28 @@ const bannerSlot = i => {
     <input id="btx${i}" placeholder="Banner text (optional)" value="${esc(b.title || '')}">
     <div class="two" style="margin-top:8px"><button class="btn" onclick="saveBn(${i})">Save</button><button class="btn ghost" onclick="delBn(${i})">Remove</button></div></div>`;
 };
+const maskKey = v => { v = String(v || ''); return v.length <= 8 ? '••••••••' : v.slice(0, 4) + '••••••••' + v.slice(-3); };
+const adminRows = () => {
+  const me = TG.session();
+  return C.a.length ? C.a.map(a => `<div class="row glass"><div class="logo-fb" style="width:48px;height:48px">${esc((a.name || 'A')[0])}</div>
+    <div class="grow"><b>${esc(a.name || 'Admin')}</b>${me && a.id === me.id ? ' <span class="tag">You</span>' : ''}<div class="mut">${esc(a.email || a.id)}</div></div>
+    ${me && a.id === me.id ? '' : `<button class="btn sm red" style="width:auto" onclick="removeAdmin('${a.id}')">Remove</button>`}</div>`).join('')
+    : '<div class="mut" style="padding:8px">No admin list yet</div>';
+};
+const keyRows = () => C.k.length ? C.k.map((k, i) => `<div class="row glass"><div class="grow"><b>${esc(k.name)}</b>
+    <div class="kv" style="margin-top:4px">${kshow[i] ? esc(k.value) : maskKey(k.value)}</div></div>
+    <div style="display:flex;flex-direction:column;gap:6px"><button class="btn sm ghost" onclick="toggleKey(${i})">${kshow[i] ? 'Hide' : 'Show'}</button><button class="btn sm red" onclick="delKey(${i})">Delete</button></div></div>`).join('')
+  : '<div class="mut" style="padding:8px">No API keys saved yet</div>';
+
 const AP = {
   dash() {
     const os = TG.orders(), ps = TG.products(), us = TG.users();
     const sales = os.filter(o => o.status !== 'Cancelled').reduce((a, o) => a + o.total, 0);
     const low = ps.filter(p => p.stock <= 5);
-    return `<h2>📊 Dashboard</h2><div class="stats">
+    const c = TG.cfg();
+    return `<h2>📊 Dashboard</h2>
+    ${c.maint ? '<div class="mbar" style="margin:0 0 12px">🛠️ Maintenance mode is ON — customers cannot see the store</div>' : ''}
+    <div class="stats">
     <div class="stat glass"><span class="mut">Total Sales</span><b>${money(sales)}</b></div>
     <div class="stat glass"><span class="mut">Total Orders</span><b>${os.length}</b></div>
     <div class="stat glass"><span class="mut">Pending Orders</span><b style="color:var(--warn)">${os.filter(o => o.status === 'Pending').length}</b></div>
@@ -731,7 +792,33 @@ const AP = {
   set() {
     const c = TG.cfg();
     const lsrc = tmpLogo || C.logo;
-    return `<h2>🖼️ Logo</h2><div class="card glass">
+    return `<h2>🛠️ Website Maintenance</h2><div class="card glass">
+      <label class="chk"><input type="checkbox" id="m1" ${c.maint ? 'checked' : ''}> Maintenance Mode ON (customers see the maintenance page)</label>
+      <label>Maintenance Message</label><textarea id="m2" rows="3">${esc(c.maintMsg)}</textarea>
+      <div class="mut" style="margin:4px 0 10px">Admins can still see the store. The admin panel (#admin) always works. Press "Save Changes" at the bottom (or the button below).</div>
+      <button class="btn full" onclick="saveSet()">Save Maintenance</button></div>
+
+    <h2>⚡ Fast Mode</h2><div class="card glass">
+      <label class="chk"><input type="checkbox" id="fx" ${c.fast ? 'checked' : ''}> Fast Mode ON</label>
+      <div class="mut" style="margin:4px 0 10px">Makes the site load and scroll faster on slow phones/networks: turns off animations, blur effects and the auto-sliding banner, and shows only the first ${FAST_LIMIT} products on the home page (with a "Show all" button).</div>
+      <button class="btn full" onclick="saveSet()">Save Fast Mode</button></div>
+
+    <h2>👤 Admins (${C.a.length})</h2>${adminRows()}
+    <div class="card glass"><b>Add New Admin</b>
+      <label>Name</label><input id="an" placeholder="Admin name">
+      <label>Email or Mobile Number</label><input id="ae" placeholder="admin@gmail.com or 01XXXXXXXXX" autocomplete="off">
+      <label>Password (min 6 characters)</label><input id="ap" type="text" placeholder="Password" autocomplete="off">
+      <br><button class="btn full" onclick="addAdmin()">+ Add Admin</button>
+      <div class="mut" style="margin-top:8px">The new admin can log in from the admin page (#admin). "Remove" only takes away admin access; the login account stays as a normal user.</div></div>
+
+    <h2>🔑 API Keys</h2>${keyRows()}
+    <div class="card glass"><b>Add API Key</b>
+      <label>Key Name (e.g. SMS API, bKash Merchant, Courier)</label><input id="kn" placeholder="Key name" autocomplete="off">
+      <label>API Key / Secret</label><input id="kv" placeholder="Paste key here" autocomplete="off">
+      <br><button class="btn full" onclick="addKey()">Save API Key</button>
+      <div class="mut" style="margin-top:8px">Keys are saved in a private admin-only database path (private/apikeys). Make sure your Firestore rules allow only admins to read it (see setup note).</div></div>
+
+    <h2>🖼️ Logo</h2><div class="card glass">
       <div id="lpv" style="margin-bottom:8px">${lsrc ? `<img src="${lsrc}" style="width:90px;height:90px;object-fit:contain;border-radius:18px;background:#0a1223">` : '<div class="mut">No logo uploaded</div>'}</div>
       <input type="file" accept="image/*" onchange="pickLogo(this.files[0])">
       <div class="two" style="margin-top:8px"><button class="btn" onclick="saveLogo()">Save Logo</button><button class="btn ghost" onclick="delLogo()">Remove</button></div></div>
@@ -747,9 +834,9 @@ const AP = {
     <h2>🦶 Footer</h2><div class="card glass">
       <label>Footer Description (top of footer)</label><textarea id="s11" rows="3">${esc(c.about)}</textarea>
       <label style="display:block;margin-top:8px">Payment badges shown in footer</label>
-      <label style="display:flex;gap:8px;align-items:center;margin:8px 0"><input type="checkbox" id="s14" style="width:20px;margin:0" ${c.pb ? 'checked' : ''}> bKash</label>
-      <label style="display:flex;gap:8px;align-items:center;margin:8px 0"><input type="checkbox" id="s15" style="width:20px;margin:0" ${c.pn ? 'checked' : ''}> Nagad</label>
-      <label style="display:flex;gap:8px;align-items:center;margin:8px 0"><input type="checkbox" id="s16" style="width:20px;margin:0" ${c.pr ? 'checked' : ''}> Rocket</label>
+      <label class="chk"><input type="checkbox" id="s14" ${c.pb ? 'checked' : ''}> bKash</label>
+      <label class="chk"><input type="checkbox" id="s15" ${c.pn ? 'checked' : ''}> Nagad</label>
+      <label class="chk"><input type="checkbox" id="s16" ${c.pr ? 'checked' : ''}> Rocket</label>
       <div class="mut" style="margin-top:6px">Footer categories come automatically from your products.</div></div>
     <h2>📄 Footer Pages</h2><div class="mut" style="margin:0 4px 8px">Write the text of each page. It opens when a customer taps the link in the footer. Leave empty to show "Content coming soon".</div>
     <div class="card glass">${PG.map(([k, n]) => `<label>${esc(n)}</label><textarea id="pg_${k}" rows="5" placeholder="Write ${esc(n)} here...">${esc(C.pages[k] || '')}</textarea>`).join('')}</div>
@@ -823,14 +910,67 @@ async function saveBn(i) {
 async function delBn(i) {
   try { await db.doc('settings/banner' + (i + 1)).delete(); delete tmpB[i]; TG.toast('Banner ' + (i + 1) + ' removed'); } catch (e) { dbErr(e); }
 }
-/* ---- store settings + footer + pages ---- */
+/* ---- add / remove admin ---- */
+async function addAdmin() {
+  const me = TG.session(); if (!me || me.role !== 'admin') return;
+  const nm = $('#an').value.trim(), id = $('#ae').value.trim(), ps = $('#ap').value;
+  if (!nm || !id || ps.length < 6) return TG.toast('Enter name, email/mobile and a password of 6+ characters');
+  const em = mail(id);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return TG.toast('Enter a valid email or mobile number');
+  try {
+    /* a second Firebase app is used so the current admin does not get logged out */
+    const app2 = firebase.apps.find(a => a.name === 'sec') || firebase.initializeApp(firebase.app().options, 'sec');
+    const a2 = app2.auth();
+    let cred;
+    try {
+      cred = await a2.createUserWithEmailAndPassword(em, ps);
+      await cred.user.updateProfile({ displayName: nm });
+    } catch (e) {
+      if (e.code === 'auth/email-already-in-use') cred = await a2.signInWithEmailAndPassword(em, ps); /* existing account -> promote */
+      else throw e;
+    }
+    const uid = cred.user.uid;
+    await a2.signOut();
+    await db.doc('admins/' + uid).set({ name: nm, email: em, date: new Date().toISOString(), by: me.id });
+    ['#an', '#ae', '#ap'].forEach(s => { const el = $(s); if (el) el.value = ''; });
+    TG.toast('✅ New admin added');
+  } catch (e) {
+    console.error(e);
+    const m = { 'auth/weak-password': 'Password is too weak', 'auth/invalid-email': 'Invalid email', 'auth/wrong-password': 'This account already exists with a different password', 'auth/invalid-credential': 'This account already exists with a different password', 'permission-denied': 'Permission denied — update Firestore rules' };
+    TG.toast(m[e.code] || ('Error: ' + (e.code || e.message)));
+  }
+}
+function removeAdmin(id) {
+  const me = TG.session();
+  if (me && id === me.id) return TG.toast('You cannot remove yourself');
+  if (C.a.length <= 1) return TG.toast('At least one admin is required');
+  if (confirm('Remove this admin?')) db.doc('admins/' + id).delete().then(() => TG.toast('Admin removed')).catch(dbErr);
+}
+/* ---- API keys ---- */
+function saveKeys(list, msg) {
+  return db.doc('private/apikeys').set({ list }).then(() => TG.toast(msg)).catch(dbErr);
+}
+function addKey() {
+  const name = $('#kn').value.trim(), value = $('#kv').value.trim();
+  if (!name || !value) return TG.toast('Enter key name and key');
+  const list = C.k.slice(); list.push({ name, value, date: new Date().toISOString() });
+  saveKeys(list, '✅ API key saved').then(() => { const a = $('#kn'), b = $('#kv'); if (a) a.value = ''; if (b) b.value = ''; });
+}
+function delKey(i) {
+  if (!confirm('Delete this API key?')) return;
+  const list = C.k.slice(); list.splice(i, 1); kshow = {};
+  saveKeys(list, 'API key deleted');
+}
+function toggleKey(i) { kshow[i] = !kshow[i]; render(); }
+/* ---- store settings + footer + pages + maintenance + fast ---- */
 function saveSet() {
   const main = {
     store: $('#s1').value, phone: $('#s2').value, banner: $('#s3').value, delivery: +$('#s4').value || 0,
     support: $('#s5').value.trim(), loc: $('#s6').value.trim(),
     fb: $('#s7').value.trim(), yt: $('#s8').value.trim(), ig: $('#s9').value.trim(), tt: $('#s10').value.trim(),
     about: $('#s11').value.trim(), email: $('#s12').value.trim(), wa: $('#s13').value.trim(),
-    pb: $('#s14').checked, pn: $('#s15').checked, pr: $('#s16').checked
+    pb: $('#s14').checked, pn: $('#s15').checked, pr: $('#s16').checked,
+    maint: $('#m1').checked, maintMsg: $('#m2').value.trim(), fast: $('#fx').checked
   };
   const pages = {};
   PG.forEach(([k]) => { pages[k] = $('#pg_' + k).value.trim(); });
