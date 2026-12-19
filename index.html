@@ -619,7 +619,7 @@ const V = {
     if (s.role === 'admin') return `<div class="card glass" style="margin-top:16px;text-align:center;padding:24px"><span class="emo">🛠️</span><h2>Admin Login Successful</h2><br><button class="btn full" onclick="location.hash='#admin'">Go to Admin Panel</button><br><br><button class="btn ghost full" onclick="TG.logout()">Logout</button></div>`;
     const os = TG.orders().filter(o => o.uid === s.id).reverse();
     return `<div class="card glass" style="margin-top:16px;display:flex;align-items:center;gap:14px"><div class="logo-fb" style="width:58px;height:58px;font-size:22px">${esc(s.name[0] || 'U')}</div><div class="grow"><b style="font-size:17px">${esc(s.name)}</b><div class="mut">Customer Account</div></div><button class="icon-btn" onclick="TG.logout()">${I.out}</button></div>
-    <h2>📦 My Orders</h2>${os.length ? os.map(o => `<div class="card glass"><div style="display:flex;justify-content:space-between;align-items:center"><b>#${o.id}</b><span class="tag ${o.status}">${o.status}</span></div><div class="mut">${new Date(o.date).toLocaleDateString('en-GB')} • ${esc(o.pay)}</div><div class="mut" style="margin:6px 0">${o.items.map(i => esc(i.name) + ' ×' + i.q).join(', ')}</div><b style="color:var(--or)">${money(o.total)}</b></div>`).join('') : '<div class="empty"><span class="emo">📭</span>No orders yet</div>'}`;
+    <h2>📦 My Orders</h2>${os.length ? os.map(o => `<div class="card glass"><div style="display:flex;justify-content:space-between;align-items:center"><b>#${o.id}</b><span class="tag ${o.status}">${o.status}</span></div><div class="mut">${new Date(o.date).toLocaleDateString('en-GB')} • ${esc(o.pay)}</div><div class="mut" style="margin:6px 0">${o.items.map(i => esc(i.name) + ' ×' + i.q).join(', ')}</div>${o.sf ? `<div class="mut" style="margin-bottom:6px">🚚 ${esc(o.sf)}</div>` : ''}<b style="color:var(--or)">${money(o.total)}</b></div>`).join('') : '<div class="empty"><span class="emo">📭</span>No orders yet</div>'}`;
   }
 };
 function shopList() {
@@ -782,6 +782,7 @@ const AP = {
       <div style="margin:8px 0"><b>${esc(o.name)}</b> • <a href="tel:${esc(o.phone)}" style="color:var(--blue)">${esc(o.phone)}</a><div class="mut">${esc(o.addr)}</div></div>
       <div class="mut">${o.items.map(i => esc(i.name) + ' ×' + i.q).join(', ')}</div>
       <div class="mut" style="margin:6px 0">Payment: ${esc(o.pay)}${o.tx ? ' • TrxID: ' + esc(o.tx) : ''}</div>
+      ${o.sf ? `<div class="mut">🚚 ${esc(o.sf)}</div>` : (o.status !== 'Cancelled' ? `<button class="btn sm" style="margin:6px 0" onclick="sendSF('${o.id}')">🚚 Send to Steadfast</button>` : '')}
       <div style="display:flex;gap:8px;align-items:center;justify-content:space-between"><b style="color:var(--or);font-size:17px">${money(o.total)}</b>
       <select style="width:auto;margin:0" onchange="setSt('${o.id}',this.value)">${ST.map(s => `<option value="${s}" ${s === o.status ? 'selected' : ''}>${s}</option>`).join('')}</select></div></div>`).join('');
   },
@@ -813,7 +814,7 @@ const AP = {
 
     <h2>🔑 API Keys</h2>${keyRows()}
     <div class="card glass"><b>Add API Key</b>
-      <label>Key Name (e.g. SMS API, bKash Merchant, Courier)</label><input id="kn" placeholder="Key name" autocomplete="off">
+      <label>Key Name (Steadfast: SF_KEY and SF_SECRET)</label><input id="kn" placeholder="Key name" autocomplete="off">
       <label>API Key / Secret</label><input id="kv" placeholder="Paste key here" autocomplete="off">
       <br><button class="btn full" onclick="addKey()">Save API Key</button>
       <div class="mut" style="margin-top:8px">Keys are saved in a private admin-only database path (private/apikeys). Make sure your Firestore rules allow only admins to read it (see setup note).</div></div>
@@ -850,6 +851,36 @@ const AP = {
     <button class="btn red full" onclick="TG.logout();location.hash='#/home'">Logout</button>`;
   }
 };
+
+/* ---- Steadfast courier ---- */
+async function sendSF(id) {
+  const o = TG.orders().find(x => x.id === id);
+  if (!o) return TG.toast('Order not found');
+  const k = n => (C.k.find(x => x.name === n) || {}).value;
+  if (!k('SF_KEY') || !k('SF_SECRET')) return TG.toast('Save SF_KEY and SF_SECRET in Settings > API Keys first');
+  if (!confirm('Send this order to Steadfast?')) return;
+  try {
+    const r = await fetch('https://portal.packzy.com/api/v1/create_order', {
+      method: 'POST',
+      headers: { 'Api-Key': k('SF_KEY'), 'Secret-Key': k('SF_SECRET'), 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        invoice: o.id,
+        recipient_name: o.name,
+        recipient_phone: o.phone,
+        recipient_address: o.addr,
+        cod_amount: o.pay === 'Cash on Delivery' ? o.total : 0,
+        note: o.items.map(i => i.name + ' x' + i.q).join(', ')
+      })
+    });
+    const j = await r.json();
+    if (j.status !== 200) return TG.toast('❌ ' + (j.message || 'Steadfast error'));
+    await db.doc('orders/' + id).update({ sf: 'Steadfast Tracking: ' + j.consignment.tracking_code, status: 'Shipped' });
+    TG.toast('✅ Sent to Steadfast');
+  } catch (e) {
+    console.error(e);
+    TG.toast('❌ Blocked by browser (CORS) or network error');
+  }
+}
 function setSt(id, st) { db.doc('orders/' + id).update({ status: st }).then(() => TG.toast('Status updated')).catch(dbErr); }
 function delP(id) { if (confirm('Delete this product?')) db.doc('products/' + id).delete().catch(dbErr); }
 async function seedP() {
