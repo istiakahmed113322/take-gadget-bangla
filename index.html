@@ -873,7 +873,7 @@ async function sendSF(id) {
       })
     });
     const j = await r.json();
-    if (j.status !== 200) return TG.toast('❌ ' + (j.message || 'Steadfast error'));
+    if (j.status !== 200) return alert('Steadfast: ' + JSON.stringify(j));
     await db.doc('orders/' + id).update({ sf: 'Steadfast Tracking: ' + j.consignment.tracking_code, status: 'Shipped' });
     TG.toast('✅ Sent to Steadfast');
   } catch (e) {
